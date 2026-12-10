@@ -1,0 +1,6 @@
+# Local lab state: binaries, downloads, keys, passwords, node stores and logs. Never commit these.
+/bin/
+/dl/
+/nodes/
+/secrets/
+/logs/

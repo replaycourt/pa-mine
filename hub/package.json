@@ -1,0 +1,14 @@
+{
+  "name": "pa-mine-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pa-Mine hub: hold-invoice escrow for live selling on the Fiber Network (CKB testnet)",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/e2e.mjs",
+    "record": "node record.mjs",
+    "rebalance": "node rebalance.mjs"
+  }
+}

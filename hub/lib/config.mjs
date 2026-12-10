@@ -1,0 +1,54 @@
+// Hub configuration from environment variables (all optional). See README.md.
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const HUB_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+const num = (v, d) => (v === undefined || v === "" ? d : Number(v));
+const str = (v, d) => (v === undefined || v === "" ? d : v);
+
+export function loadConfig(overrides = {}) {
+  const e = process.env;
+  const cfg = {
+    host: str(e.HUB_HOST, "127.0.0.1"),
+    port: num(e.HUB_PORT, 8790),
+    dataFile: path.resolve(HUB_DIR, str(e.HUB_DATA, "data/store.json")),
+    webDir: path.resolve(HUB_DIR, str(e.HUB_WEB_DIR, "../web")),
+    serveWeb: str(e.HUB_SERVE_WEB, "1") !== "0",
+    nodes: {
+      buyer: { rpc: str(e.FIBER_BUYER_RPC, "http://127.0.0.1:8227"), p2p: str(e.FIBER_BUYER_P2P, "/ip4/127.0.0.1/tcp/8228") },
+      seller: { rpc: str(e.FIBER_SELLER_RPC, "http://127.0.0.1:8237"), p2p: str(e.FIBER_SELLER_P2P, "/ip4/127.0.0.1/tcp/8238") },
+      rider: { rpc: str(e.FIBER_RIDER_RPC, "http://127.0.0.1:8247"), p2p: str(e.FIBER_RIDER_P2P, "/ip4/127.0.0.1/tcp/8248") },
+    },
+    ckbRpc: str(e.CKB_RPC_URL, "https://testnet.ckbapp.dev/"),
+    currency: "Fibt", // testnet only
+    ratePhp: num(e.RATE_CKB_PER_PHP, 0.1), // CKB per PHP (demo rate)
+    riderFeePhp: num(e.RIDER_FEE_PHP, 60),
+    // "hold": at ship time the seller locks the rider fee in a hold invoice on the rider node with the
+    // buyer's payment hash, so the one delivery secret releases both. "after": the seller pays the
+    // rider a normal invoice after the settle (also the automatic fallback if locking fails).
+    riderFeeMode: str(e.RIDER_FEE_MODE, "hold"),
+    invoiceExpirySec: num(e.INVOICE_EXPIRY_SEC, 900), // time to pay a claim
+    holdTimeoutSec: num(e.HOLD_TIMEOUT_SEC, 7200), // locked/shipped longer than this -> cancel -> expired
+    // TLC expiries (ms). The seller's incoming TLC must outlive the rider TLC it pays out:
+    // incoming >= pay time + sellerFinalExpiryMs (the invoice's minimum; payers add random padding),
+    // outgoing <= ship time + riderTlcLimitMs (send_payment tlc_expiry_limit; 4 h final + 4 h channel delta),
+    // ship time <= pay time + holdTimeoutSec.
+    sellerFinalExpiryMs: num(e.SELLER_FINAL_EXPIRY_MS, 24 * 3600 * 1000),
+    riderFinalExpiryMs: num(e.RIDER_FINAL_EXPIRY_MS, 4 * 3600 * 1000),
+    riderTlcLimitMs: num(e.RIDER_TLC_LIMIT_MS, 8 * 3600 * 1000),
+    pollMs: num(e.POLL_MS, 1000),
+    balanceMs: num(e.BALANCE_MS, 4000),
+    onchainMs: num(e.ONCHAIN_MS, 30000),
+    peersMs: num(e.PEERS_MS, 30000),
+    rpcTimeoutMs: num(e.RPC_TIMEOUT_MS, 15000),
+    stepTimeoutMs: num(e.STEP_TIMEOUT_MS, 20000), // waiting for a Fiber state inside one API call
+    maxActiveOrders: num(e.MAX_ACTIVE_ORDERS, 25),
+    logLevel: str(e.HUB_LOG_LEVEL, "info"),
+    ...overrides,
+  };
+  if (!["hold", "after"].includes(cfg.riderFeeMode)) throw new Error("RIDER_FEE_MODE must be hold or after");
+  if (cfg.holdTimeoutSec * 1000 >= cfg.riderFinalExpiryMs) throw new Error("HOLD_TIMEOUT_SEC must be shorter than RIDER_FINAL_EXPIRY_MS");
+  if (cfg.holdTimeoutSec * 1000 + cfg.riderTlcLimitMs >= cfg.sellerFinalExpiryMs) throw new Error("HOLD_TIMEOUT_SEC + RIDER_TLC_LIMIT_MS must be below SELLER_FINAL_EXPIRY_MS");
+  return cfg;
+}

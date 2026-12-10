@@ -1,0 +1,1492 @@
+{
+ "recordedAt": "2026-12-10T12:25:42.058Z",
+ "finishedAt": "2026-12-10T12:27:15.757Z",
+ "network": "testnet",
+ "rate": 0.1,
+ "rateLabel": "demo rate",
+ "riderFeePhp": 60,
+ "riderFeeMode": "hold",
+ "nodes": {
+  "buyer": {
+   "pubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+   "label": "demo wallet (server-held, simulated buyer device)"
+  },
+  "seller": {
+   "pubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+   "label": "seller node"
+  },
+  "rider": {
+   "pubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+   "label": "rider node"
+  }
+ },
+ "channels": [
+  {
+   "from": "seller",
+   "to": "rider",
+   "outpoint": "0x18473ee5a018ab804d5c6ad65c41f813c74d48a3729159a6683e790dbadbcb6000000000",
+   "txHash": "0x18473ee5a018ab804d5c6ad65c41f813c74d48a3729159a6683e790dbadbcb60",
+   "index": 0,
+   "capacityCkb": 1100,
+   "public": true
+  },
+  {
+   "from": "buyer",
+   "to": "seller",
+   "outpoint": "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000",
+   "txHash": "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb043",
+   "index": 0,
+   "capacityCkb": 3100,
+   "public": false
+  },
+  {
+   "from": "buyer",
+   "to": "seller",
+   "outpoint": "0x4fff8e19a039981a4df090c907d29a8cce39ac6a901a4afad91837ad9300376700000000",
+   "txHash": "0x4fff8e19a039981a4df090c907d29a8cce39ac6a901a4afad91837ad93003767",
+   "index": 0,
+   "capacityCkb": 600,
+   "public": false
+  }
+ ],
+ "catalog": [
+  {
+   "id": "denim-jacket",
+   "title": "Oversized denim jacket (ukay find)",
+   "pricePhp": 890,
+   "image": "img/items/denim-jacket.svg",
+   "seller": "Ate Joy's Ukay Live"
+  },
+  {
+   "id": "floral-dress",
+   "title": "Floral sundress, size M",
+   "pricePhp": 650,
+   "image": "img/items/floral-dress.svg",
+   "seller": "Ate Joy's Ukay Live"
+  },
+  {
+   "id": "sneakers",
+   "title": "White low-top sneakers, US 8",
+   "pricePhp": 1250,
+   "image": "img/items/sneakers.svg",
+   "seller": "Ate Joy's Ukay Live"
+  },
+  {
+   "id": "bayong-bag",
+   "title": "Handwoven bayong bag",
+   "pricePhp": 480,
+   "image": "img/items/bayong-bag.svg",
+   "seller": "Ate Joy's Ukay Live"
+  },
+  {
+   "id": "retro-tee",
+   "title": "Retro graphic tee",
+   "pricePhp": 350,
+   "image": "img/items/retro-tee.svg",
+   "seller": "Ate Joy's Ukay Live"
+  },
+  {
+   "id": "bucket-hat",
+   "title": "Reversible bucket hat",
+   "pricePhp": 220,
+   "image": "img/items/bucket-hat.svg",
+   "seller": "Ate Joy's Ukay Live"
+  }
+ ],
+ "summary": {
+  "orders": 4,
+  "delivered": 3,
+  "refused": 1,
+  "expired": 0,
+  "sellerPaidCkb": 262,
+  "riderPaidCkb": 18,
+  "refundedCkb": 65
+ },
+ "events": [
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:25:42.058Z",
+   "data": {
+    "role": "buyer",
+    "pubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+    "onchainCkb": 6199.99998608,
+    "channelCkb": 2185,
+    "channels": 2,
+    "status": "up"
+   }
+  },
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:25:42.058Z",
+   "data": {
+    "role": "seller",
+    "pubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+    "onchainCkb": 8799.99998798,
+    "channelCkb": 1948,
+    "channels": 3,
+    "status": "up"
+   }
+  },
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:25:42.058Z",
+   "data": {
+    "role": "rider",
+    "pubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+    "onchainCkb": 199.99999226,
+    "channelCkb": 67,
+    "channels": 1,
+    "status": "up"
+   }
+  },
+  {
+   "type": "order.claimed",
+   "at": "2026-12-10T12:25:45.074Z",
+   "orderId": "PM-1001",
+   "data": {
+    "id": "PM-1001",
+    "itemId": "denim-jacket",
+    "title": "Oversized denim jacket (ukay find)",
+    "pricePhp": 890,
+    "amountCkb": 89,
+    "buyer": "mika",
+    "rider": null,
+    "state": "claimed",
+    "paymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+    "invoice": "fibt89000000001paqt7sxzn5kgfw0pnm6vknjmcxhlcks5eahggv9f2l2pfv09ywfv0wedfgxf79u8hc4nwvt4du0j336pdq6ejt95vs29uyu267fjr2prfedml5smp3dz2tqvej78qjrsqy6qesdvj8p20j6spdu5df3s93thmt0sn07y7ss9dfkgh6rpvn64ktuavkskr6wygtm7x7wdjt0qh3nspmqghsa7a68v4qu9l9ele05twk8qhua60tzgdegf7pkqnfhrzn4ycexy0m8ks4e95lna4cz9mhvwgxslkauuhlelp942q234d4f9mdkaxp249p50ce7jjy25m632xpn5vntqpcnxn0vn27395runvp5uwzyd2560cu5udecd8rslvnsa58e2khy89emjf4pz2yjgppzvjvd",
+    "createdAt": "2026-12-10T12:25:45.074Z",
+    "updatedAt": "2026-12-10T12:25:45.074Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Open",
+     "payerStatus": null,
+     "invoiceExpiresAt": "2026-12-10T12:40:45.074Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": null,
+     "riderInvoice": null,
+     "riderInvoiceStatus": null,
+     "riderFeeStatus": null,
+     "channelOutpoints": []
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:25:45.074Z",
+      "state": "claimed",
+      "note": "mika claimed it live: hold invoice of 89 CKB (₱890) issued for the buyer's hash"
+     }
+    ]
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:25:47.587Z",
+   "orderId": "PM-1001",
+   "data": {
+    "orderId": "PM-1001",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+    "status": "Inflight",
+    "sellerInvoiceStatus": "Open",
+    "payerStatus": "Inflight"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:25:47.741Z",
+   "orderId": "PM-1001",
+   "data": {
+    "orderId": "PM-1001",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+    "status": "Inflight",
+    "sellerInvoiceStatus": "Received",
+    "payerStatus": "Inflight"
+   }
+  },
+  {
+   "type": "order.locked",
+   "at": "2026-12-10T12:25:47.743Z",
+   "orderId": "PM-1001",
+   "data": {
+    "id": "PM-1001",
+    "itemId": "denim-jacket",
+    "title": "Oversized denim jacket (ukay find)",
+    "pricePhp": 890,
+    "amountCkb": 89,
+    "buyer": "mika",
+    "rider": null,
+    "state": "locked",
+    "paymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+    "invoice": "fibt89000000001paqt7sxzn5kgfw0pnm6vknjmcxhlcks5eahggv9f2l2pfv09ywfv0wedfgxf79u8hc4nwvt4du0j336pdq6ejt95vs29uyu267fjr2prfedml5smp3dz2tqvej78qjrsqy6qesdvj8p20j6spdu5df3s93thmt0sn07y7ss9dfkgh6rpvn64ktuavkskr6wygtm7x7wdjt0qh3nspmqghsa7a68v4qu9l9ele05twk8qhua60tzgdegf7pkqnfhrzn4ycexy0m8ks4e95lna4cz9mhvwgxslkauuhlelp942q234d4f9mdkaxp249p50ce7jjy25m632xpn5vntqpcnxn0vn27395runvp5uwzyd2560cu5udecd8rslvnsa58e2khy89emjf4pz2yjgppzvjvd",
+    "createdAt": "2026-12-10T12:25:45.074Z",
+    "updatedAt": "2026-12-10T12:25:47.743Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Received",
+     "payerStatus": "Inflight",
+     "invoiceExpiresAt": "2026-12-10T12:40:45.074Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": null,
+     "riderInvoice": null,
+     "riderInvoiceStatus": null,
+     "riderFeeStatus": null,
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000"
+     ],
+     "tlcExpiresAt": "2026-12-16T20:25:47.584Z",
+     "lockedAt": "2026-12-10T12:25:47.743Z",
+     "holdExpiresAt": "2026-12-10T14:25:47.743Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:25:45.074Z",
+      "state": "claimed",
+      "note": "mika claimed it live: hold invoice of 89 CKB (₱890) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:25:47.743Z",
+      "state": "locked",
+      "note": "89 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     }
+    ]
+   }
+  },
+  {
+   "type": "order.claimed",
+   "at": "2026-12-10T12:25:53.748Z",
+   "orderId": "PM-1002",
+   "data": {
+    "id": "PM-1002",
+    "itemId": "floral-dress",
+    "title": "Floral sundress, size M",
+    "pricePhp": 650,
+    "amountCkb": 65,
+    "buyer": "rhea",
+    "rider": null,
+    "state": "claimed",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "invoice": "fibt65000000001pm53d6g6gkzgfw0pnm6vksr76vfdnr4w0h6aw0yt5dh5jn3elwaaj052a23vm2q5zqmwg8pm3uprn44q2al9r3n3ccqay9csa3mde4gd276ysghjfmzwprxqej8u2y8v6xk8jr7zj7m6zuffnjp93mamg05msmuwkcmftsdjkhtqj8zknld086g48f39k48n9vk9dspp2c9qm0su4kxtw28ex9cn0hc24lu3d0vvw522qr6mewzu0kpzjxt0rywrn3c0jw4t9kaeualzfe7sa54tktgcz4s9st9wrcga9jp34gdnqxrjc7uv2xwyakkx0czdy4a3zwvkynp0s54333yczv6f5ayjgkvf63h4ukeqveln9eluysym57xxwghnhgqcsm83k",
+    "createdAt": "2026-12-10T12:25:53.748Z",
+    "updatedAt": "2026-12-10T12:25:53.748Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Open",
+     "payerStatus": null,
+     "invoiceExpiresAt": "2026-12-10T12:40:53.748Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": null,
+     "riderInvoice": null,
+     "riderInvoiceStatus": null,
+     "riderFeeStatus": null,
+     "channelOutpoints": []
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:25:53.748Z",
+      "state": "claimed",
+      "note": "rhea claimed it live: hold invoice of 65 CKB (₱650) issued for the buyer's hash"
+     }
+    ],
+    "buyerSecret": "0x1afbbe1793910a2e708a6f3d4ed58cc796aa91c63d098989f83fdd67a33a03bb"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:25:56.760Z",
+   "orderId": "PM-1002",
+   "data": {
+    "orderId": "PM-1002",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "status": "Inflight",
+    "sellerInvoiceStatus": "Open",
+    "payerStatus": "Inflight"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:25:56.915Z",
+   "orderId": "PM-1002",
+   "data": {
+    "orderId": "PM-1002",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "status": "Inflight",
+    "sellerInvoiceStatus": "Received",
+    "payerStatus": "Inflight"
+   }
+  },
+  {
+   "type": "order.locked",
+   "at": "2026-12-10T12:25:56.917Z",
+   "orderId": "PM-1002",
+   "data": {
+    "id": "PM-1002",
+    "itemId": "floral-dress",
+    "title": "Floral sundress, size M",
+    "pricePhp": 650,
+    "amountCkb": 65,
+    "buyer": "rhea",
+    "rider": null,
+    "state": "locked",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "invoice": "fibt65000000001pm53d6g6gkzgfw0pnm6vksr76vfdnr4w0h6aw0yt5dh5jn3elwaaj052a23vm2q5zqmwg8pm3uprn44q2al9r3n3ccqay9csa3mde4gd276ysghjfmzwprxqej8u2y8v6xk8jr7zj7m6zuffnjp93mamg05msmuwkcmftsdjkhtqj8zknld086g48f39k48n9vk9dspp2c9qm0su4kxtw28ex9cn0hc24lu3d0vvw522qr6mewzu0kpzjxt0rywrn3c0jw4t9kaeualzfe7sa54tktgcz4s9st9wrcga9jp34gdnqxrjc7uv2xwyakkx0czdy4a3zwvkynp0s54333yczv6f5ayjgkvf63h4ukeqveln9eluysym57xxwghnhgqcsm83k",
+    "createdAt": "2026-12-10T12:25:53.748Z",
+    "updatedAt": "2026-12-10T12:25:56.917Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Received",
+     "payerStatus": "Inflight",
+     "invoiceExpiresAt": "2026-12-10T12:40:53.748Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": null,
+     "riderInvoice": null,
+     "riderInvoiceStatus": null,
+     "riderFeeStatus": null,
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000"
+     ],
+     "tlcExpiresAt": "2026-12-13T20:25:56.758Z",
+     "lockedAt": "2026-12-10T12:25:56.917Z",
+     "holdExpiresAt": "2026-12-10T14:25:56.917Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:25:53.748Z",
+      "state": "claimed",
+      "note": "rhea claimed it live: hold invoice of 65 CKB (₱650) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:25:56.917Z",
+      "state": "locked",
+      "note": "65 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     }
+    ]
+   }
+  },
+  {
+   "type": "order.claimed",
+   "at": "2026-12-10T12:26:01.921Z",
+   "orderId": "PM-1003",
+   "data": {
+    "id": "PM-1003",
+    "itemId": "bayong-bag",
+    "title": "Handwoven bayong bag",
+    "pricePhp": 480,
+    "amountCkb": 48,
+    "buyer": "paolo",
+    "rider": null,
+    "state": "claimed",
+    "paymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+    "invoice": "fibt48000000001pmgja5fj9kwgfw0pmm6vkdu63v7h0rs620mqgvxqt4hmlf6sfy4556et2fmem34esl9usy3qe839ryvhnqn9l38zenjpejnz856vpwxhqgccf0tfrzmesjjpcmu8s7kjxnkhz72302hps00ssd29d66a0ccnuxemevwwf53ent63epn6s56805t6rllp00ymlg4argye85ljq56g9y8jm76cp9wmaw22m9l24hs9vpmv8kea2gpgzgm3j3whpaj3rttkfqudfn7vk8ruqjl59qy7ww58cl7z8tzmfdg2qxyqhlyv4l2kaq4y8lcftkhqyf9qq7h3dxrvschrgyztyqzj5ms8kmu0px7a5t68twng2wlp4dckfqawxj2asptq8etm",
+    "createdAt": "2026-12-10T12:26:01.921Z",
+    "updatedAt": "2026-12-10T12:26:01.921Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Open",
+     "payerStatus": null,
+     "invoiceExpiresAt": "2026-12-10T12:41:01.921Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": null,
+     "riderInvoice": null,
+     "riderInvoiceStatus": null,
+     "riderFeeStatus": null,
+     "channelOutpoints": []
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:26:01.921Z",
+      "state": "claimed",
+      "note": "paolo claimed it live: hold invoice of 48 CKB (₱480) issued for the buyer's hash"
+     }
+    ]
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:03.931Z",
+   "orderId": "PM-1003",
+   "data": {
+    "orderId": "PM-1003",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+    "status": "Inflight",
+    "sellerInvoiceStatus": "Open",
+    "payerStatus": "Inflight"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:04.084Z",
+   "orderId": "PM-1003",
+   "data": {
+    "orderId": "PM-1003",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+    "status": "Inflight",
+    "sellerInvoiceStatus": "Received",
+    "payerStatus": "Inflight"
+   }
+  },
+  {
+   "type": "order.locked",
+   "at": "2026-12-10T12:26:04.086Z",
+   "orderId": "PM-1003",
+   "data": {
+    "id": "PM-1003",
+    "itemId": "bayong-bag",
+    "title": "Handwoven bayong bag",
+    "pricePhp": 480,
+    "amountCkb": 48,
+    "buyer": "paolo",
+    "rider": null,
+    "state": "locked",
+    "paymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+    "invoice": "fibt48000000001pmgja5fj9kwgfw0pmm6vkdu63v7h0rs620mqgvxqt4hmlf6sfy4556et2fmem34esl9usy3qe839ryvhnqn9l38zenjpejnz856vpwxhqgccf0tfrzmesjjpcmu8s7kjxnkhz72302hps00ssd29d66a0ccnuxemevwwf53ent63epn6s56805t6rllp00ymlg4argye85ljq56g9y8jm76cp9wmaw22m9l24hs9vpmv8kea2gpgzgm3j3whpaj3rttkfqudfn7vk8ruqjl59qy7ww58cl7z8tzmfdg2qxyqhlyv4l2kaq4y8lcftkhqyf9qq7h3dxrvschrgyztyqzj5ms8kmu0px7a5t68twng2wlp4dckfqawxj2asptq8etm",
+    "createdAt": "2026-12-10T12:26:01.921Z",
+    "updatedAt": "2026-12-10T12:26:04.086Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Received",
+     "payerStatus": "Inflight",
+     "invoiceExpiresAt": "2026-12-10T12:41:01.921Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": null,
+     "riderInvoice": null,
+     "riderInvoiceStatus": null,
+     "riderFeeStatus": null,
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000"
+     ],
+     "tlcExpiresAt": "2026-12-15T16:26:03.930Z",
+     "lockedAt": "2026-12-10T12:26:04.086Z",
+     "holdExpiresAt": "2026-12-10T14:26:04.086Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:26:01.921Z",
+      "state": "claimed",
+      "note": "paolo claimed it live: hold invoice of 48 CKB (₱480) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:26:04.086Z",
+      "state": "locked",
+      "note": "48 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     }
+    ]
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:11.100Z",
+   "orderId": "PM-1001",
+   "data": {
+    "orderId": "PM-1001",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+    "status": "Inflight",
+    "riderInvoiceStatus": "Open",
+    "riderFeeStatus": "Inflight",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:11.254Z",
+   "orderId": "PM-1001",
+   "data": {
+    "orderId": "PM-1001",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+    "status": "Inflight",
+    "riderInvoiceStatus": "Received",
+    "riderFeeStatus": "Inflight",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "order.shipped",
+   "at": "2026-12-10T12:26:11.255Z",
+   "orderId": "PM-1001",
+   "data": {
+    "id": "PM-1001",
+    "itemId": "denim-jacket",
+    "title": "Oversized denim jacket (ukay find)",
+    "pricePhp": 890,
+    "amountCkb": 89,
+    "buyer": "mika",
+    "rider": "kuya-ben",
+    "state": "shipped",
+    "paymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+    "invoice": "fibt89000000001paqt7sxzn5kgfw0pnm6vknjmcxhlcks5eahggv9f2l2pfv09ywfv0wedfgxf79u8hc4nwvt4du0j336pdq6ejt95vs29uyu267fjr2prfedml5smp3dz2tqvej78qjrsqy6qesdvj8p20j6spdu5df3s93thmt0sn07y7ss9dfkgh6rpvn64ktuavkskr6wygtm7x7wdjt0qh3nspmqghsa7a68v4qu9l9ele05twk8qhua60tzgdegf7pkqnfhrzn4ycexy0m8ks4e95lna4cz9mhvwgxslkauuhlelp942q234d4f9mdkaxp249p50ce7jjy25m632xpn5vntqpcnxn0vn27395runvp5uwzyd2560cu5udecd8rslvnsa58e2khy89emjf4pz2yjgppzvjvd",
+    "createdAt": "2026-12-10T12:25:45.074Z",
+    "updatedAt": "2026-12-10T12:26:11.255Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Received",
+     "payerStatus": "Inflight",
+     "invoiceExpiresAt": "2026-12-10T12:40:45.074Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+     "riderInvoice": "fibt6000000001pmusd7g2246gfw0pmm6vkgzjyqnhtdq0cl0tsvpfjwskxpfrh2kurjvzfd3qdwlxjdq8jkgazpjmgc0q2gkedafj7cpwqy5y3pxntj00tek3hk5wm33gpgheysjzzxj7asdluukkc36r3yczchslm9w2xjxqp4srqdezkjky03tkhdz7kcnn5jxm80zqqr5qjgact7petrtyjpn4zldfh67cxtneh0slm2t5nxr9049zha44l3s3tusk9lpknuec5thgv39gjmtl80qusg0pmamznqujsqnvgcsmkmg9ra4p8vsmjl6gmfdn4583k02g02rgyw8jd84v3qgtk805dwrfvmhvkk6uwrelmhkvnltkgkqp0c358szhyac488f29f8wqqtkemtp",
+     "riderInvoiceStatus": "Received",
+     "riderFeeStatus": "Inflight",
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000",
+      "0x18473ee5a018ab804d5c6ad65c41f813c74d48a3729159a6683e790dbadbcb6000000000"
+     ],
+     "tlcExpiresAt": "2026-12-16T20:25:47.584Z",
+     "lockedAt": "2026-12-10T12:25:47.743Z",
+     "holdExpiresAt": "2026-12-10T14:25:47.743Z",
+     "riderTlcExpiresAt": "2026-12-10T20:26:11.098Z",
+     "riderFeeLockedAt": "2026-12-10T12:26:11.255Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:25:45.074Z",
+      "state": "claimed",
+      "note": "mika claimed it live: hold invoice of 89 CKB (₱890) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:25:47.743Z",
+      "state": "locked",
+      "note": "89 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     },
+     {
+      "at": "2026-12-10T12:26:11.255Z",
+      "state": "shipped",
+      "note": "rider kuya-ben picked up the parcel; delivery fee 6 CKB locked to the rider with the same hash"
+     }
+    ]
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:13.268Z",
+   "orderId": "PM-1002",
+   "data": {
+    "orderId": "PM-1002",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "status": "Inflight",
+    "riderInvoiceStatus": "Open",
+    "riderFeeStatus": "Inflight",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:13.422Z",
+   "orderId": "PM-1002",
+   "data": {
+    "orderId": "PM-1002",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "status": "Inflight",
+    "riderInvoiceStatus": "Received",
+    "riderFeeStatus": "Inflight",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "order.shipped",
+   "at": "2026-12-10T12:26:13.424Z",
+   "orderId": "PM-1002",
+   "data": {
+    "id": "PM-1002",
+    "itemId": "floral-dress",
+    "title": "Floral sundress, size M",
+    "pricePhp": 650,
+    "amountCkb": 65,
+    "buyer": "rhea",
+    "rider": "kuya-ben",
+    "state": "shipped",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "invoice": "fibt65000000001pm53d6g6gkzgfw0pnm6vksr76vfdnr4w0h6aw0yt5dh5jn3elwaaj052a23vm2q5zqmwg8pm3uprn44q2al9r3n3ccqay9csa3mde4gd276ysghjfmzwprxqej8u2y8v6xk8jr7zj7m6zuffnjp93mamg05msmuwkcmftsdjkhtqj8zknld086g48f39k48n9vk9dspp2c9qm0su4kxtw28ex9cn0hc24lu3d0vvw522qr6mewzu0kpzjxt0rywrn3c0jw4t9kaeualzfe7sa54tktgcz4s9st9wrcga9jp34gdnqxrjc7uv2xwyakkx0czdy4a3zwvkynp0s54333yczv6f5ayjgkvf63h4ukeqveln9eluysym57xxwghnhgqcsm83k",
+    "createdAt": "2026-12-10T12:25:53.748Z",
+    "updatedAt": "2026-12-10T12:26:13.424Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Received",
+     "payerStatus": "Inflight",
+     "invoiceExpiresAt": "2026-12-10T12:40:53.748Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+     "riderInvoice": "fibt6000000001pmusd7g2246gfw0pmm6vkhgpu9fgaf6uqjl97dst5dhh09j6f8jgvcykel22zpedn9ftcfcmzkt437fe0at8z6yvhw6lwteysn4h5fqzzg0dn82tyue8h6zk886964fvdzedxc0as8adpfd3u7yvdakjmyzzvj2rl44d2f3xkcxnc9xk9qe8kdr6d6ga8s5pj2pkuzpys6gjz9xn8njt90qf5klws703hxtdytdhaglqh9wgt552yyr6vwjefn052v83yp87vgma8yswlw4ysc2n9ge6sqny9sxhsg0g52hzdegtan7lhuw3n7m6v3upjkmzkac5yr8nnuy2dstyxhy06pm3fcqezd3ppn3h4grae3cpklu98ukmefp8q4td6ydfsqk4mk9m",
+     "riderInvoiceStatus": "Received",
+     "riderFeeStatus": "Inflight",
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000",
+      "0x18473ee5a018ab804d5c6ad65c41f813c74d48a3729159a6683e790dbadbcb6000000000"
+     ],
+     "tlcExpiresAt": "2026-12-13T20:25:56.758Z",
+     "lockedAt": "2026-12-10T12:25:56.917Z",
+     "holdExpiresAt": "2026-12-10T14:25:56.917Z",
+     "riderTlcExpiresAt": "2026-12-10T20:26:13.266Z",
+     "riderFeeLockedAt": "2026-12-10T12:26:13.424Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:25:53.748Z",
+      "state": "claimed",
+      "note": "rhea claimed it live: hold invoice of 65 CKB (₱650) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:25:56.917Z",
+      "state": "locked",
+      "note": "65 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     },
+     {
+      "at": "2026-12-10T12:26:13.424Z",
+      "state": "shipped",
+      "note": "rider kuya-ben picked up the parcel; delivery fee 6 CKB locked to the rider with the same hash"
+     }
+    ]
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:25.594Z",
+   "orderId": "PM-1001",
+   "data": {
+    "orderId": "PM-1001",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+    "status": "Success",
+    "riderInvoiceStatus": "Paid",
+    "riderFeeStatus": "Success",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:25.754Z",
+   "orderId": "PM-1001",
+   "data": {
+    "orderId": "PM-1001",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+    "status": "Success",
+    "sellerInvoiceStatus": "Paid",
+    "payerStatus": "Success"
+   }
+  },
+  {
+   "type": "order.delivered",
+   "at": "2026-12-10T12:26:25.754Z",
+   "orderId": "PM-1001",
+   "data": {
+    "id": "PM-1001",
+    "itemId": "denim-jacket",
+    "title": "Oversized denim jacket (ukay find)",
+    "pricePhp": 890,
+    "amountCkb": 89,
+    "buyer": "mika",
+    "rider": "kuya-ben",
+    "state": "delivered",
+    "paymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+    "invoice": "fibt89000000001paqt7sxzn5kgfw0pnm6vknjmcxhlcks5eahggv9f2l2pfv09ywfv0wedfgxf79u8hc4nwvt4du0j336pdq6ejt95vs29uyu267fjr2prfedml5smp3dz2tqvej78qjrsqy6qesdvj8p20j6spdu5df3s93thmt0sn07y7ss9dfkgh6rpvn64ktuavkskr6wygtm7x7wdjt0qh3nspmqghsa7a68v4qu9l9ele05twk8qhua60tzgdegf7pkqnfhrzn4ycexy0m8ks4e95lna4cz9mhvwgxslkauuhlelp942q234d4f9mdkaxp249p50ce7jjy25m632xpn5vntqpcnxn0vn27395runvp5uwzyd2560cu5udecd8rslvnsa58e2khy89emjf4pz2yjgppzvjvd",
+    "createdAt": "2026-12-10T12:25:45.074Z",
+    "updatedAt": "2026-12-10T12:26:25.754Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Paid",
+     "payerStatus": "Success",
+     "invoiceExpiresAt": "2026-12-10T12:40:45.074Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": "0x9590153ca7d93ce6df8bc95a15e4222cea3cfeca843c529c8936aca589c4d568",
+     "riderInvoice": "fibt6000000001pmusd7g2246gfw0pmm6vkgzjyqnhtdq0cl0tsvpfjwskxpfrh2kurjvzfd3qdwlxjdq8jkgazpjmgc0q2gkedafj7cpwqy5y3pxntj00tek3hk5wm33gpgheysjzzxj7asdluukkc36r3yczchslm9w2xjxqp4srqdezkjky03tkhdz7kcnn5jxm80zqqr5qjgact7petrtyjpn4zldfh67cxtneh0slm2t5nxr9049zha44l3s3tusk9lpknuec5thgv39gjmtl80qusg0pmamznqujsqnvgcsmkmg9ra4p8vsmjl6gmfdn4583k02g02rgyw8jd84v3qgtk805dwrfvmhvkk6uwrelmhkvnltkgkqp0c358szhyac488f29f8wqqtkemtp",
+     "riderInvoiceStatus": "Paid",
+     "riderFeeStatus": "Success",
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000",
+      "0x18473ee5a018ab804d5c6ad65c41f813c74d48a3729159a6683e790dbadbcb6000000000"
+     ],
+     "tlcExpiresAt": "2026-12-16T20:25:47.584Z",
+     "lockedAt": "2026-12-10T12:25:47.743Z",
+     "holdExpiresAt": "2026-12-10T14:25:47.743Z",
+     "riderTlcExpiresAt": "2026-12-10T20:26:11.098Z",
+     "riderFeeLockedAt": "2026-12-10T12:26:11.255Z",
+     "riderPaidAt": "2026-12-10T12:26:25.594Z",
+     "settleAt": "2026-12-10T12:26:25.754Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:25:45.074Z",
+      "state": "claimed",
+      "note": "mika claimed it live: hold invoice of 89 CKB (₱890) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:25:47.743Z",
+      "state": "locked",
+      "note": "89 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     },
+     {
+      "at": "2026-12-10T12:26:11.255Z",
+      "state": "shipped",
+      "note": "rider kuya-ben picked up the parcel; delivery fee 6 CKB locked to the rider with the same hash"
+     },
+     {
+      "at": "2026-12-10T12:26:25.754Z",
+      "state": "delivered",
+      "note": "secret scanned at the door and verified; seller paid 89 CKB; rider kuya-ben paid 6 CKB"
+     }
+    ],
+    "preimage": "0xa5ccd603049ea49446e905ecd6fb0e72dadf3e89376921b203b2958163b8353f"
+   }
+  },
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:26:27.099Z",
+   "data": {
+    "role": "buyer",
+    "pubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+    "onchainCkb": 6199.99998608,
+    "channelCkb": 2096,
+    "channels": 2
+   }
+  },
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:26:27.101Z",
+   "data": {
+    "role": "seller",
+    "pubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+    "onchainCkb": 8799.99998798,
+    "channelCkb": 2031,
+    "channels": 3
+   }
+  },
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:26:27.102Z",
+   "data": {
+    "role": "rider",
+    "pubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+    "onchainCkb": 199.99999226,
+    "channelCkb": 73,
+    "channels": 1
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:34.765Z",
+   "orderId": "PM-1002",
+   "data": {
+    "orderId": "PM-1002",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "status": "Inflight",
+    "riderInvoiceStatus": "Cancelled",
+    "riderFeeStatus": "Inflight",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:34.920Z",
+   "orderId": "PM-1002",
+   "data": {
+    "orderId": "PM-1002",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "status": "Failed",
+    "riderInvoiceStatus": "Cancelled",
+    "riderFeeStatus": "Failed",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:34.926Z",
+   "orderId": "PM-1002",
+   "data": {
+    "orderId": "PM-1002",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "status": "Inflight",
+    "sellerInvoiceStatus": "Cancelled",
+    "payerStatus": "Inflight"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:35.084Z",
+   "orderId": "PM-1002",
+   "data": {
+    "orderId": "PM-1002",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "status": "Failed",
+    "sellerInvoiceStatus": "Cancelled",
+    "payerStatus": "Failed"
+   }
+  },
+  {
+   "type": "order.refused",
+   "at": "2026-12-10T12:26:35.084Z",
+   "orderId": "PM-1002",
+   "data": {
+    "id": "PM-1002",
+    "itemId": "floral-dress",
+    "title": "Floral sundress, size M",
+    "pricePhp": 650,
+    "amountCkb": 65,
+    "buyer": "rhea",
+    "rider": "kuya-ben",
+    "state": "refused",
+    "paymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+    "invoice": "fibt65000000001pm53d6g6gkzgfw0pnm6vksr76vfdnr4w0h6aw0yt5dh5jn3elwaaj052a23vm2q5zqmwg8pm3uprn44q2al9r3n3ccqay9csa3mde4gd276ysghjfmzwprxqej8u2y8v6xk8jr7zj7m6zuffnjp93mamg05msmuwkcmftsdjkhtqj8zknld086g48f39k48n9vk9dspp2c9qm0su4kxtw28ex9cn0hc24lu3d0vvw522qr6mewzu0kpzjxt0rywrn3c0jw4t9kaeualzfe7sa54tktgcz4s9st9wrcga9jp34gdnqxrjc7uv2xwyakkx0czdy4a3zwvkynp0s54333yczv6f5ayjgkvf63h4ukeqveln9eluysym57xxwghnhgqcsm83k",
+    "createdAt": "2026-12-10T12:25:53.748Z",
+    "updatedAt": "2026-12-10T12:26:35.084Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Cancelled",
+     "payerStatus": "Failed",
+     "invoiceExpiresAt": "2026-12-10T12:40:53.748Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": "0x19ff377f22bcbddf1267cf7b9eb27cd4910e294b9e2efcff3032579ab3827907",
+     "riderInvoice": "fibt6000000001pmusd7g2246gfw0pmm6vkhgpu9fgaf6uqjl97dst5dhh09j6f8jgvcykel22zpedn9ftcfcmzkt437fe0at8z6yvhw6lwteysn4h5fqzzg0dn82tyue8h6zk886964fvdzedxc0as8adpfd3u7yvdakjmyzzvj2rl44d2f3xkcxnc9xk9qe8kdr6d6ga8s5pj2pkuzpys6gjz9xn8njt90qf5klws703hxtdytdhaglqh9wgt552yyr6vwjefn052v83yp87vgma8yswlw4ysc2n9ge6sqny9sxhsg0g52hzdegtan7lhuw3n7m6v3upjkmzkac5yr8nnuy2dstyxhy06pm3fcqezd3ppn3h4grae3cpklu98ukmefp8q4td6ydfsqk4mk9m",
+     "riderInvoiceStatus": "Cancelled",
+     "riderFeeStatus": "Failed",
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000",
+      "0x18473ee5a018ab804d5c6ad65c41f813c74d48a3729159a6683e790dbadbcb6000000000"
+     ],
+     "tlcExpiresAt": "2026-12-13T20:25:56.758Z",
+     "lockedAt": "2026-12-10T12:25:56.917Z",
+     "holdExpiresAt": "2026-12-10T14:25:56.917Z",
+     "riderTlcExpiresAt": "2026-12-10T20:26:13.266Z",
+     "riderFeeLockedAt": "2026-12-10T12:26:13.424Z",
+     "riderFeeError": "InvoiceCancelled",
+     "payerError": "InvoiceCancelled",
+     "refundedAt": "2026-12-10T12:26:35.084Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:25:53.748Z",
+      "state": "claimed",
+      "note": "rhea claimed it live: hold invoice of 65 CKB (₱650) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:25:56.917Z",
+      "state": "locked",
+      "note": "65 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     },
+     {
+      "at": "2026-12-10T12:26:13.424Z",
+      "state": "shipped",
+      "note": "rider kuya-ben picked up the parcel; delivery fee 6 CKB locked to the rider with the same hash"
+     },
+     {
+      "at": "2026-12-10T12:26:35.084Z",
+      "state": "refused",
+      "note": "buyer refused at the door (changed her mind): hold cancelled, buyer refunded"
+     }
+    ]
+   }
+  },
+  {
+   "type": "order.claimed",
+   "at": "2026-12-10T12:26:41.098Z",
+   "orderId": "PM-1004",
+   "data": {
+    "id": "PM-1004",
+    "itemId": "sneakers",
+    "title": "White low-top sneakers, US 8",
+    "pricePhp": 1250,
+    "amountCkb": 125,
+    "buyer": "mika",
+    "rider": null,
+    "state": "claimed",
+    "paymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+    "invoice": "fibt125000000001pugw7y8jd4wgfw0pmm6vkw0xezgl93hzr9t47vxpjr6rl5507h0uzfdf9eu6z3wrfh8vtuxva5lxlf35l659lp8pdpl0jajt4s8fzf59h3ra0xz0ysvljjrrnwkljctafjrfzt6kfmz56epmvh42uqaau9lpqxser4gwdxc0qfc32lpz8wpl8zn2qykhzh6jt8mdafn9hxx30yqgm5u2v0fh5sthex3pu7nkt8v3d2xy24ve9f9fr4j8dln0hrhn3snsqr8q8rt3namdyd55hjq5jdjptnurpztsqc0hv3jxh62x0nr0xk5geeqfjwumlzmf888r5alvpkz6zcutmz42z05y2p93myhnw67ay3ychz6xp394dayvxmjntyfpw2zlc0x6pxqsqlrw0nx",
+    "createdAt": "2026-12-10T12:26:41.098Z",
+    "updatedAt": "2026-12-10T12:26:41.098Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Open",
+     "payerStatus": null,
+     "invoiceExpiresAt": "2026-12-10T12:41:41.098Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": null,
+     "riderInvoice": null,
+     "riderInvoiceStatus": null,
+     "riderFeeStatus": null,
+     "channelOutpoints": []
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:26:41.098Z",
+      "state": "claimed",
+      "note": "mika claimed it live: hold invoice of 125 CKB (₱1250) issued for the buyer's hash"
+     }
+    ]
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:43.609Z",
+   "orderId": "PM-1004",
+   "data": {
+    "orderId": "PM-1004",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+    "status": "Inflight",
+    "sellerInvoiceStatus": "Open",
+    "payerStatus": "Inflight"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:43.762Z",
+   "orderId": "PM-1004",
+   "data": {
+    "orderId": "PM-1004",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+    "status": "Inflight",
+    "sellerInvoiceStatus": "Received",
+    "payerStatus": "Inflight"
+   }
+  },
+  {
+   "type": "order.locked",
+   "at": "2026-12-10T12:26:43.764Z",
+   "orderId": "PM-1004",
+   "data": {
+    "id": "PM-1004",
+    "itemId": "sneakers",
+    "title": "White low-top sneakers, US 8",
+    "pricePhp": 1250,
+    "amountCkb": 125,
+    "buyer": "mika",
+    "rider": null,
+    "state": "locked",
+    "paymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+    "invoice": "fibt125000000001pugw7y8jd4wgfw0pmm6vkw0xezgl93hzr9t47vxpjr6rl5507h0uzfdf9eu6z3wrfh8vtuxva5lxlf35l659lp8pdpl0jajt4s8fzf59h3ra0xz0ysvljjrrnwkljctafjrfzt6kfmz56epmvh42uqaau9lpqxser4gwdxc0qfc32lpz8wpl8zn2qykhzh6jt8mdafn9hxx30yqgm5u2v0fh5sthex3pu7nkt8v3d2xy24ve9f9fr4j8dln0hrhn3snsqr8q8rt3namdyd55hjq5jdjptnurpztsqc0hv3jxh62x0nr0xk5geeqfjwumlzmf888r5alvpkz6zcutmz42z05y2p93myhnw67ay3ychz6xp394dayvxmjntyfpw2zlc0x6pxqsqlrw0nx",
+    "createdAt": "2026-12-10T12:26:41.098Z",
+    "updatedAt": "2026-12-10T12:26:43.764Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Received",
+     "payerStatus": "Inflight",
+     "invoiceExpiresAt": "2026-12-10T12:41:41.098Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": null,
+     "riderInvoice": null,
+     "riderInvoiceStatus": null,
+     "riderFeeStatus": null,
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000"
+     ],
+     "tlcExpiresAt": "2026-12-21T08:26:43.604Z",
+     "lockedAt": "2026-12-10T12:26:43.764Z",
+     "holdExpiresAt": "2026-12-10T14:26:43.764Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:26:41.098Z",
+      "state": "claimed",
+      "note": "mika claimed it live: hold invoice of 125 CKB (₱1250) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:26:43.764Z",
+      "state": "locked",
+      "note": "125 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     }
+    ]
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:49.777Z",
+   "orderId": "PM-1003",
+   "data": {
+    "orderId": "PM-1003",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+    "status": "Inflight",
+    "riderInvoiceStatus": "Open",
+    "riderFeeStatus": "Inflight",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:49.932Z",
+   "orderId": "PM-1003",
+   "data": {
+    "orderId": "PM-1003",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+    "status": "Inflight",
+    "riderInvoiceStatus": "Received",
+    "riderFeeStatus": "Inflight",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "order.shipped",
+   "at": "2026-12-10T12:26:49.933Z",
+   "orderId": "PM-1003",
+   "data": {
+    "id": "PM-1003",
+    "itemId": "bayong-bag",
+    "title": "Handwoven bayong bag",
+    "pricePhp": 480,
+    "amountCkb": 48,
+    "buyer": "paolo",
+    "rider": "kuya-ben",
+    "state": "shipped",
+    "paymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+    "invoice": "fibt48000000001pmgja5fj9kwgfw0pmm6vkdu63v7h0rs620mqgvxqt4hmlf6sfy4556et2fmem34esl9usy3qe839ryvhnqn9l38zenjpejnz856vpwxhqgccf0tfrzmesjjpcmu8s7kjxnkhz72302hps00ssd29d66a0ccnuxemevwwf53ent63epn6s56805t6rllp00ymlg4argye85ljq56g9y8jm76cp9wmaw22m9l24hs9vpmv8kea2gpgzgm3j3whpaj3rttkfqudfn7vk8ruqjl59qy7ww58cl7z8tzmfdg2qxyqhlyv4l2kaq4y8lcftkhqyf9qq7h3dxrvschrgyztyqzj5ms8kmu0px7a5t68twng2wlp4dckfqawxj2asptq8etm",
+    "createdAt": "2026-12-10T12:26:01.921Z",
+    "updatedAt": "2026-12-10T12:26:49.933Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Received",
+     "payerStatus": "Inflight",
+     "invoiceExpiresAt": "2026-12-10T12:41:01.921Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+     "riderInvoice": "fibt6000000001pmusd7g2246gfw0pmm6vk2vdft0e0a705l6aw0zqt4hmlf7zv9dryscu32zk3w7tfqqpez33uq87s89yr3ndhsjl8lguukxd396c3w4ry3q4k0ukgp2lywgcrg38pf3htulhuh9pz0xmcuvm43vjjx8jnx9t84t9nn84ka873x74d9klnz33e7qued2xm3js4lcxzdfq9rqp86f6fu2uf3uvjgvd2hwdjn0tlx3hp2ra3n858t5vl5d6mnrj64gwthgkck35gnqzna95nkpa5q845akdqk0vma0a3fp84w7j6gc896vqk8zrztvz2m66wsehdpzqk4mgddm7s67gmg5kjjm7exqqs9nczc38snajal26wkc33xxeglar32s3gjtgqk39vvy",
+     "riderInvoiceStatus": "Received",
+     "riderFeeStatus": "Inflight",
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000",
+      "0x18473ee5a018ab804d5c6ad65c41f813c74d48a3729159a6683e790dbadbcb6000000000"
+     ],
+     "tlcExpiresAt": "2026-12-15T16:26:03.930Z",
+     "lockedAt": "2026-12-10T12:26:04.086Z",
+     "holdExpiresAt": "2026-12-10T14:26:04.086Z",
+     "riderTlcExpiresAt": "2026-12-10T20:26:49.771Z",
+     "riderFeeLockedAt": "2026-12-10T12:26:49.933Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:26:01.921Z",
+      "state": "claimed",
+      "note": "paolo claimed it live: hold invoice of 48 CKB (₱480) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:26:04.086Z",
+      "state": "locked",
+      "note": "48 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     },
+     {
+      "at": "2026-12-10T12:26:49.933Z",
+      "state": "shipped",
+      "note": "rider kuya-ben picked up the parcel; delivery fee 6 CKB locked to the rider with the same hash"
+     }
+    ]
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:51.945Z",
+   "orderId": "PM-1004",
+   "data": {
+    "orderId": "PM-1004",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+    "status": "Inflight",
+    "riderInvoiceStatus": "Open",
+    "riderFeeStatus": "Inflight",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:26:52.099Z",
+   "orderId": "PM-1004",
+   "data": {
+    "orderId": "PM-1004",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+    "status": "Inflight",
+    "riderInvoiceStatus": "Received",
+    "riderFeeStatus": "Inflight",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "order.shipped",
+   "at": "2026-12-10T12:26:52.100Z",
+   "orderId": "PM-1004",
+   "data": {
+    "id": "PM-1004",
+    "itemId": "sneakers",
+    "title": "White low-top sneakers, US 8",
+    "pricePhp": 1250,
+    "amountCkb": 125,
+    "buyer": "mika",
+    "rider": "kuya-ben",
+    "state": "shipped",
+    "paymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+    "invoice": "fibt125000000001pugw7y8jd4wgfw0pmm6vkw0xezgl93hzr9t47vxpjr6rl5507h0uzfdf9eu6z3wrfh8vtuxva5lxlf35l659lp8pdpl0jajt4s8fzf59h3ra0xz0ysvljjrrnwkljctafjrfzt6kfmz56epmvh42uqaau9lpqxser4gwdxc0qfc32lpz8wpl8zn2qykhzh6jt8mdafn9hxx30yqgm5u2v0fh5sthex3pu7nkt8v3d2xy24ve9f9fr4j8dln0hrhn3snsqr8q8rt3namdyd55hjq5jdjptnurpztsqc0hv3jxh62x0nr0xk5geeqfjwumlzmf888r5alvpkz6zcutmz42z05y2p93myhnw67ay3ychz6xp394dayvxmjntyfpw2zlc0x6pxqsqlrw0nx",
+    "createdAt": "2026-12-10T12:26:41.098Z",
+    "updatedAt": "2026-12-10T12:26:52.100Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Received",
+     "payerStatus": "Inflight",
+     "invoiceExpiresAt": "2026-12-10T12:41:41.098Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+     "riderInvoice": "fibt6000000001pmusd7g2246gfw0pmm6vke4ut0d6wgcf3qx25vxpjz9dne49jxke76z2hrqgpk4hxrc4rvx7ey38lz5ejm29ek5slu4ehqpp9yfkzg9qjy2fcnl0g807jn4tk8fmrcrg4y5r5g2p4gxt78khvqxp0qgv9lv64vevjv5n47g5plm9psv4t5nwtlctrc65ek8agaf2d2j9vwf0vaw4wwretws45vv5tsd20nkxwcsj7ednm6hyyse0eek2dhe63jjf2eqrv9w6lnz6xll2xkv3ayvkn8y5wq04px9pxpdare224jfjxvngmfsk3cavttjuxsd3lfjtgdefrnf2lj7r9t36m9ryyy566j46wcydkesdcfpzhyhedj7lzvd2nhghk8akcqhnzu8f",
+     "riderInvoiceStatus": "Received",
+     "riderFeeStatus": "Inflight",
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000",
+      "0x18473ee5a018ab804d5c6ad65c41f813c74d48a3729159a6683e790dbadbcb6000000000"
+     ],
+     "tlcExpiresAt": "2026-12-21T08:26:43.604Z",
+     "lockedAt": "2026-12-10T12:26:43.764Z",
+     "holdExpiresAt": "2026-12-10T14:26:43.764Z",
+     "riderTlcExpiresAt": "2026-12-10T20:26:51.941Z",
+     "riderFeeLockedAt": "2026-12-10T12:26:52.100Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:26:41.098Z",
+      "state": "claimed",
+      "note": "mika claimed it live: hold invoice of 125 CKB (₱1250) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:26:43.764Z",
+      "state": "locked",
+      "note": "125 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     },
+     {
+      "at": "2026-12-10T12:26:52.100Z",
+      "state": "shipped",
+      "note": "rider kuya-ben picked up the parcel; delivery fee 6 CKB locked to the rider with the same hash"
+     }
+    ]
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:27:02.265Z",
+   "orderId": "PM-1003",
+   "data": {
+    "orderId": "PM-1003",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+    "status": "Success",
+    "riderInvoiceStatus": "Paid",
+    "riderFeeStatus": "Success",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:27:02.423Z",
+   "orderId": "PM-1003",
+   "data": {
+    "orderId": "PM-1003",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+    "status": "Success",
+    "sellerInvoiceStatus": "Paid",
+    "payerStatus": "Success"
+   }
+  },
+  {
+   "type": "order.delivered",
+   "at": "2026-12-10T12:27:02.423Z",
+   "orderId": "PM-1003",
+   "data": {
+    "id": "PM-1003",
+    "itemId": "bayong-bag",
+    "title": "Handwoven bayong bag",
+    "pricePhp": 480,
+    "amountCkb": 48,
+    "buyer": "paolo",
+    "rider": "kuya-ben",
+    "state": "delivered",
+    "paymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+    "invoice": "fibt48000000001pmgja5fj9kwgfw0pmm6vkdu63v7h0rs620mqgvxqt4hmlf6sfy4556et2fmem34esl9usy3qe839ryvhnqn9l38zenjpejnz856vpwxhqgccf0tfrzmesjjpcmu8s7kjxnkhz72302hps00ssd29d66a0ccnuxemevwwf53ent63epn6s56805t6rllp00ymlg4argye85ljq56g9y8jm76cp9wmaw22m9l24hs9vpmv8kea2gpgzgm3j3whpaj3rttkfqudfn7vk8ruqjl59qy7ww58cl7z8tzmfdg2qxyqhlyv4l2kaq4y8lcftkhqyf9qq7h3dxrvschrgyztyqzj5ms8kmu0px7a5t68twng2wlp4dckfqawxj2asptq8etm",
+    "createdAt": "2026-12-10T12:26:01.921Z",
+    "updatedAt": "2026-12-10T12:27:02.423Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Paid",
+     "payerStatus": "Success",
+     "invoiceExpiresAt": "2026-12-10T12:41:01.921Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": "0xf47112a6eaaae5416a0a871d49d8d48736b702cb12def5c269ec2254f8267508",
+     "riderInvoice": "fibt6000000001pmusd7g2246gfw0pmm6vk2vdft0e0a705l6aw0zqt4hmlf7zv9dryscu32zk3w7tfqqpez33uq87s89yr3ndhsjl8lguukxd396c3w4ry3q4k0ukgp2lywgcrg38pf3htulhuh9pz0xmcuvm43vjjx8jnx9t84t9nn84ka873x74d9klnz33e7qued2xm3js4lcxzdfq9rqp86f6fu2uf3uvjgvd2hwdjn0tlx3hp2ra3n858t5vl5d6mnrj64gwthgkck35gnqzna95nkpa5q845akdqk0vma0a3fp84w7j6gc896vqk8zrztvz2m66wsehdpzqk4mgddm7s67gmg5kjjm7exqqs9nczc38snajal26wkc33xxeglar32s3gjtgqk39vvy",
+     "riderInvoiceStatus": "Paid",
+     "riderFeeStatus": "Success",
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000",
+      "0x18473ee5a018ab804d5c6ad65c41f813c74d48a3729159a6683e790dbadbcb6000000000"
+     ],
+     "tlcExpiresAt": "2026-12-15T16:26:03.930Z",
+     "lockedAt": "2026-12-10T12:26:04.086Z",
+     "holdExpiresAt": "2026-12-10T14:26:04.086Z",
+     "riderTlcExpiresAt": "2026-12-10T20:26:49.771Z",
+     "riderFeeLockedAt": "2026-12-10T12:26:49.933Z",
+     "riderPaidAt": "2026-12-10T12:27:02.265Z",
+     "settleAt": "2026-12-10T12:27:02.423Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:26:01.921Z",
+      "state": "claimed",
+      "note": "paolo claimed it live: hold invoice of 48 CKB (₱480) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:26:04.086Z",
+      "state": "locked",
+      "note": "48 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     },
+     {
+      "at": "2026-12-10T12:26:49.933Z",
+      "state": "shipped",
+      "note": "rider kuya-ben picked up the parcel; delivery fee 6 CKB locked to the rider with the same hash"
+     },
+     {
+      "at": "2026-12-10T12:27:02.423Z",
+      "state": "delivered",
+      "note": "secret scanned at the door and verified; seller paid 48 CKB; rider kuya-ben paid 6 CKB"
+     }
+    ],
+    "preimage": "0xe3017ff974b25f55477853498cf469968cb5f57773db52bcf7d7a758d7be1f49"
+   }
+  },
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:27:04.083Z",
+   "data": {
+    "role": "buyer",
+    "pubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+    "onchainCkb": 6199.99998608,
+    "channelCkb": 2048,
+    "channels": 2
+   }
+  },
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:27:04.084Z",
+   "data": {
+    "role": "seller",
+    "pubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+    "onchainCkb": 8799.99998798,
+    "channelCkb": 2073,
+    "channels": 3
+   }
+  },
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:27:04.085Z",
+   "data": {
+    "role": "rider",
+    "pubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+    "onchainCkb": 199.99999226,
+    "channelCkb": 79,
+    "channels": 1
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:27:10.591Z",
+   "orderId": "PM-1004",
+   "data": {
+    "orderId": "PM-1004",
+    "leg": "rider",
+    "role": "rider",
+    "paymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+    "status": "Success",
+    "riderInvoiceStatus": "Paid",
+    "riderFeeStatus": "Success",
+    "riderFeeMode": "hold"
+   }
+  },
+  {
+   "type": "payment.update",
+   "at": "2026-12-10T12:27:10.751Z",
+   "orderId": "PM-1004",
+   "data": {
+    "orderId": "PM-1004",
+    "leg": "buyer",
+    "role": "buyer",
+    "paymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+    "status": "Success",
+    "sellerInvoiceStatus": "Paid",
+    "payerStatus": "Success"
+   }
+  },
+  {
+   "type": "order.delivered",
+   "at": "2026-12-10T12:27:10.751Z",
+   "orderId": "PM-1004",
+   "data": {
+    "id": "PM-1004",
+    "itemId": "sneakers",
+    "title": "White low-top sneakers, US 8",
+    "pricePhp": 1250,
+    "amountCkb": 125,
+    "buyer": "mika",
+    "rider": "kuya-ben",
+    "state": "delivered",
+    "paymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+    "invoice": "fibt125000000001pugw7y8jd4wgfw0pmm6vkw0xezgl93hzr9t47vxpjr6rl5507h0uzfdf9eu6z3wrfh8vtuxva5lxlf35l659lp8pdpl0jajt4s8fzf59h3ra0xz0ysvljjrrnwkljctafjrfzt6kfmz56epmvh42uqaau9lpqxser4gwdxc0qfc32lpz8wpl8zn2qykhzh6jt8mdafn9hxx30yqgm5u2v0fh5sthex3pu7nkt8v3d2xy24ve9f9fr4j8dln0hrhn3snsqr8q8rt3namdyd55hjq5jdjptnurpztsqc0hv3jxh62x0nr0xk5geeqfjwumlzmf888r5alvpkz6zcutmz42z05y2p93myhnw67ay3ychz6xp394dayvxmjntyfpw2zlc0x6pxqsqlrw0nx",
+    "createdAt": "2026-12-10T12:26:41.098Z",
+    "updatedAt": "2026-12-10T12:27:10.751Z",
+    "fiber": {
+     "sellerInvoiceStatus": "Paid",
+     "payerStatus": "Success",
+     "invoiceExpiresAt": "2026-12-10T12:41:41.098Z",
+     "sellerPubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+     "buyerWalletPubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+     "riderPubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+     "riderFeeMode": "hold",
+     "riderFeeCkb": 6,
+     "riderFeePaymentHash": "0xf99e87f525678fc90d5bf0670bf56d4aeb42234a419dbe082be0ccaf88a84c22",
+     "riderInvoice": "fibt6000000001pmusd7g2246gfw0pmm6vke4ut0d6wgcf3qx25vxpjz9dne49jxke76z2hrqgpk4hxrc4rvx7ey38lz5ejm29ek5slu4ehqpp9yfkzg9qjy2fcnl0g807jn4tk8fmrcrg4y5r5g2p4gxt78khvqxp0qgv9lv64vevjv5n47g5plm9psv4t5nwtlctrc65ek8agaf2d2j9vwf0vaw4wwretws45vv5tsd20nkxwcsj7ednm6hyyse0eek2dhe63jjf2eqrv9w6lnz6xll2xkv3ayvkn8y5wq04px9pxpdare224jfjxvngmfsk3cavttjuxsd3lfjtgdefrnf2lj7r9t36m9ryyy566j46wcydkesdcfpzhyhedj7lzvd2nhghk8akcqhnzu8f",
+     "riderInvoiceStatus": "Paid",
+     "riderFeeStatus": "Success",
+     "channelOutpoints": [
+      "0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb04300000000",
+      "0x18473ee5a018ab804d5c6ad65c41f813c74d48a3729159a6683e790dbadbcb6000000000"
+     ],
+     "tlcExpiresAt": "2026-12-21T08:26:43.604Z",
+     "lockedAt": "2026-12-10T12:26:43.764Z",
+     "holdExpiresAt": "2026-12-10T14:26:43.764Z",
+     "riderTlcExpiresAt": "2026-12-10T20:26:51.941Z",
+     "riderFeeLockedAt": "2026-12-10T12:26:52.100Z",
+     "riderPaidAt": "2026-12-10T12:27:10.591Z",
+     "settleAt": "2026-12-10T12:27:10.751Z"
+    },
+    "timeline": [
+     {
+      "at": "2026-12-10T12:26:41.098Z",
+      "state": "claimed",
+      "note": "mika claimed it live: hold invoice of 125 CKB (₱1250) issued for the buyer's hash"
+     },
+     {
+      "at": "2026-12-10T12:26:43.764Z",
+      "state": "locked",
+      "note": "125 CKB locked in the seller's hold invoice; the buyer's payment is in flight until delivery"
+     },
+     {
+      "at": "2026-12-10T12:26:52.100Z",
+      "state": "shipped",
+      "note": "rider kuya-ben picked up the parcel; delivery fee 6 CKB locked to the rider with the same hash"
+     },
+     {
+      "at": "2026-12-10T12:27:10.751Z",
+      "state": "delivered",
+      "note": "secret scanned at the door and verified; seller paid 125 CKB; rider kuya-ben paid 6 CKB"
+     }
+    ],
+    "preimage": "0x42014c4833782720bc3e30dda4fe2454eca50401fbc0c631089ac119951fdf67"
+   }
+  },
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:27:12.091Z",
+   "data": {
+    "role": "buyer",
+    "pubkey": "039755b7bc703e3718a83cff19296ccd7e77706f5d84316f4ed199af5183fb36e2",
+    "onchainCkb": 6199.99998608,
+    "channelCkb": 1923,
+    "channels": 2
+   }
+  },
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:27:12.093Z",
+   "data": {
+    "role": "seller",
+    "pubkey": "03df947bcd67dc147d61aa3fd6b459ea9742bf76f74df15021973630e6b5de7ab2",
+    "onchainCkb": 8799.99998798,
+    "channelCkb": 2192,
+    "channels": 3
+   }
+  },
+  {
+   "type": "node.balance",
+   "at": "2026-12-10T12:27:12.094Z",
+   "data": {
+    "role": "rider",
+    "pubkey": "0264636116b88a2b579eab71b42ab87667821315ba49aaf1a450af1339de6ebcf0",
+    "onchainCkb": 199.99999226,
+    "channelCkb": 85,
+    "channels": 1
+   }
+  }
+ ]
+}
