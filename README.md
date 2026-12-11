@@ -21,9 +21,36 @@ Money locked from the moment a buyer types “Mine”, released only when the pa
   <a href="docs/go-to-market.md">Go-to-market</a>
 </p>
 
-<p align="center"><img src="docs/img/hero.png" alt="Pa-Mine studio view: live stream, buyer, seller and rider phones side by side" width="900"></p>
+<p align="center"><img src="docs/img/hero.png" alt="Pa-Mine studio view: live stream, buyer, seller and rider phones side by side, right after the first hand-over" width="900"></p>
 
----
+> **“Mine!”** is how Filipino buyers claim an item in a live sale. Pa-Mine locks the price in a Fiber hold invoice at that moment and releases it only when the rider scans the buyer's code at the door.
+
+## Verify it in 2 minutes
+
+| | |
+|---|---|
+| **1. Play the replay** | **[replaycourt.github.io/pa-mine](https://replaycourt.github.io/pa-mine/)** replays a **real recorded Fiber testnet run** (10 Dec 2026, badge *Replay*): four orders, about 2 minutes at 1×. *Watch it play*, or *Let me tap* and do each step yourself, including a fake code at the door. On a phone, the app switches to the phone whose turn it is. |
+| **2. Open the event log** | *Event log* (bottom right; on a phone, the list icon in the top bar). Each claim shows its `fibt…` hold invoice and payment hash (click to copy). The **Held** lines are the lock itself: the seller node reports the hold invoice as `Received` while the buyer's payment stays `Inflight`. |
+| **3. Check one secret** | Order PM-1001 settled with the preimage `0xa5ccd603…8163b8353f` (full value in the log). Its sha256 is the order's payment hash `0x9590153c…a589c4d568`; the one-liner is below the table. |
+| **4. Check the channel on CKB** | [Funding transaction of the buyer → seller channel](https://testnet.explorer.nervos.org/transaction/0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb043) that carried the recorded payments: one **3,100 CKB** funding cell, made of 3,000 CKB from the buyer's node and the 100 CKB that fnn v0.10.1 requires from the accepting seller node. The cell is still live, so the channel is open. |
+| **5. See it live** | The **[video](https://replaycourt.github.io/pa-mine/media/pa-mine-demo.mp4)** (about 3 minutes, narrated) shows, at around 2:00, one order in **Live mode** on three running fnn testnet nodes, next to their own RPC answers (invoice `Received` → `Paid`, payment `Inflight` → `Success`). Chapters: [video script](docs/video-script.md#shot-list-and-narration). To run it yourself: [lab/README.md](lab/README.md). |
+
+```bash
+node -e "console.log(require('crypto').createHash('sha256').update(Buffer.from('a5ccd603049ea49446e905ecd6fb0e72dadf3e89376921b203b2958163b8353f','hex')).digest('hex'))"
+# prints 9590153c…a589c4d568 in full: the payment_hash of PM-1001
+```
+
+Each role also opens alone on a phone: [`?role=buyer`](https://replaycourt.github.io/pa-mine/?role=buyer), [`?role=seller`](https://replaycourt.github.io/pa-mine/?role=seller), [`?role=rider`](https://replaycourt.github.io/pa-mine/?role=rider), [`?role=live`](https://replaycourt.github.io/pa-mine/?role=live).
+
+## What is new here
+
+Several entries use hold invoices. Three things are specific to Pa-Mine:
+
+1. **The secret is made on the buyer's phone.** The seller's node issues the hold invoice for an external `sha256` hash and cannot settle it by itself; neither the seller nor the hub sees the secret before the door.
+2. **The door check works offline.** The rider's app compares `sha256(secret)` with the payment hash it cached at pick-up. No signal is needed, and an edited screenshot cannot pass.
+3. **One secret pays two payees.** At pick-up the seller locks the rider's fee in a second hold with the **same** hash, like the next hop of a route. At the door the buyer's secret releases both. The obvious design, the buyer paying both, fails in fnn ("Payment session already exists"); the lab tests that led here are in [hub/LAB.md](hub/LAB.md).
+
+Known limits, stated in the [trust model](#trust-model): the seller can delay a refund until the hold's TLC expires (measured 36–324 h), a hosted seller node means custody by the host, and long holds lock liquidity on every hop of a route.
 
 ## The problem
 
@@ -31,42 +58,33 @@ In the Philippines, buyers in a Facebook or TikTok live sale claim an item by ty
 
 ## The product
 
-**Pa-Mine** turns a “Mine” comment into money that is locked but not yet taken: the buyer's phone creates a secret, and the seller's Fiber node issues a hold invoice for its hash. At the door the rider scans the buyer's QR, checks the secret offline with one hash, and the seller and the rider are paid in seconds. If the buyer refuses, the hold is cancelled and the money is back at once, with no escrow company in between.
+**Pa-Mine** turns a “Mine” comment into money that is locked but not yet taken: the buyer's phone creates a secret, and the seller's Fiber node issues a hold invoice for its hash. At the door the rider scans the buyer's QR, checks the secret offline with one hash, and the seller and the rider are paid in seconds. If the buyer refuses, the seller node cancels the hold: nothing was taken, and no escrow company sits in between.
 
-## Try it in 60 seconds
-
-| | |
-|---|---|
-| **1. Open the replay** | **[replaycourt.github.io/pa-mine](https://replaycourt.github.io/pa-mine/)** — the studio view replays a **real recorded Fiber testnet run** (the mode badge says *Replay*). Press play; 1× or faster. |
-| **2. Follow one order** | “Mine” → the price locked in the buyer's wallet (**locked**) → parcel with the rider (**shipped**) → QR scan at the door → paid on the seller and rider phones (**delivered**). |
-| **3. Watch a refusal** | The second order is refused at the door: the hold is cancelled and the money is back in the buyer's wallet at once (**refused**, buyer refunded). |
-| **4. Check it is real** | The event ticker shows the real payment hashes and invoices of that run. Channel funding on CKB testnet: [buyer → seller, 3,000 CKB](https://testnet.explorer.nervos.org/transaction/0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb043) (the channel that carried the recorded payments). |
-| **5. One role per phone** | Open [`?role=buyer`](https://replaycourt.github.io/pa-mine/?role=buyer), [`?role=seller`](https://replaycourt.github.io/pa-mine/?role=seller), [`?role=rider`](https://replaycourt.github.io/pa-mine/?role=rider) or [`?role=live`](https://replaycourt.github.io/pa-mine/?role=live) on a mobile. |
-| **6. The full live run** | The **video** (**https://replaycourt.github.io/pa-mine/media/pa-mine-demo.mp4**) shows the recorded run and, at 2:08–2:27, one order in **Live mode** against three running Fiber testnet nodes, next to the nodes' own RPC answers (invoice Received → Paid, payment Inflight → Success), which a static page cannot host. To run it yourself on testnet, follow [lab/README.md](lab/README.md). |
+The replay follows four orders: “Mine” → the price locked in the buyer's wallet (**locked**) → parcel with the rider (**shipped**) → QR scan at the door → paid on the seller and rider phones (**delivered**). The second order is refused at the door: the hold is cancelled and the money never leaves the buyer's channel (**refused**).
 
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Buyer types<br/><b>MINE!</b>"] --> B["Buyer's phone<br/>creates secret S<br/>sends only H = sha256(S)"]
     B --> C["Seller's Fiber node<br/>hold invoice for H"]
     C --> D["Buyer pays<br/>₱350 <b>locked</b><br/>(not yet the seller's)"]
     D --> E["Rider picks up<br/>seller locks the fee<br/>to the rider with H<br/><b>shipped</b>"]
     E --> F{"At the door"}
     F -->|"buyer shows QR with S<br/>rider app: sha256(S) == H<br/>(offline)"| G["settle_invoice(S)<br/>rider first, then seller<br/>both paid<br/><b>delivered</b>"]
-    F -->|"buyer refuses<br/>or no-show"| H["cancel_invoice(H)<br/>money back at once<br/><b>refused</b>"]
-    D -.->|"not delivered within<br/>the hold timeout"| I["holds cancelled<br/>refunded automatically<br/><b>expired</b>"]
+    F -->|"buyer refuses<br/>or no-show"| H["cancel_invoice(H)<br/>nothing taken<br/><b>refused</b>"]
+    D -.->|"not delivered within<br/>the hold timeout"| I["holds cancelled<br/>by the hub, nothing taken<br/><b>expired</b>"]
 ```
 
 | | Buyer | Seller | Rider |
 |---|---|---|---|
 | **Today** | pays first and hopes, or pays cash at the door | ships to joy miners, or asks for a down payment; COD money days later | carries cash, risks fake orders and fake payment proofs |
-| **With Pa-Mine** | money locked, not sent: it comes back if the parcel doesn't come | the claim is backed by locked money from the first second | one scan proves payment; fee paid on delivery |
+| **With Pa-Mine** | money locked, not sent: it stays with the buyer if the parcel doesn't come | the claim is backed by locked money from the first second | one scan proves payment; fee paid on delivery |
 
 <p align="center">
   <img src="docs/img/claim.png" alt="Buyer phone: ₱890 locked, paid only at delivery" width="220">
   <img src="docs/img/door-scan.png" alt="Rider phone: the delivery code matches, checked offline" width="220">
-  <img src="docs/img/refund.png" alt="Refusal: ₱650 back in the buyer's wallet at once" width="220">
+  <img src="docs/img/refund.png" alt="Refusal: the hold is cancelled, nothing was taken from the buyer" width="220">
 </p>
 
 ## Why Fiber
@@ -102,9 +120,9 @@ The tags (V, S, I) behind these claims are in [docs/market.md](docs/market.md#co
 | Refusal → cancel → buyer refunded | ✅ **Real** | `cancel_invoice`; the buyer's payment fails with `InvoiceCancelled` and the funds stay in the buyer's channel |
 | Offline check at the door | ✅ **Real** | the rider app compares `sha256(secret)` with the cached `payment_hash` without network |
 | Rider fee paid on delivery | ✅ **Real** | a second hold invoice on the rider node with the **same** payment hash, paid by the seller node when the rider picks up the parcel; the buyer's secret releases both (see [Rider payout](#rider-payout)) |
-| Event ticker with payment hashes and invoices | ✅ **Real** | from the hub's event stream, or from the recorded run in Replay mode |
-| Hosted interface | 🟡 **Replay of a real run** | the static site replays a recorded testnet run; there is no hosted Live mode. Live mode needs running nodes and the hub: one live order is shown in the video (2:08–2:27, with the nodes' RPC answers), and [lab/](lab/README.md) sets it up on your machine |
-| Buyer wallet | 🟡 **Simulated custody** | the demo server drives the buyer's node (“demo wallet”). In production the buyer pays from their own Fiber wallet |
+| Event ticker and log with payment hashes, invoices and preimages | ✅ **Real** | from the hub's event stream, or from the recorded run in Replay mode; the log copies the full `fibt…` invoices |
+| Hosted interface | 🟡 **Replay of a real run** | the static site replays a recorded testnet run; there is no hosted Live mode. Live mode needs running nodes and the hub: one live order is shown in the video (at around 2:00, with the nodes' RPC answers), and [lab/](lab/README.md) sets it up on your machine |
+| Buyer wallet | 🟡 **Simulated custody** | the demo server drives the buyer's node (“demo wallet”), and all three demo buyers pay from it; the buyer phone labels it as a shared demo wallet. In production the buyer pays from their own Fiber wallet |
 | Hold timeout → `expired` | ✅ **Real, not in the replay** | the hub cancels both holds of an order that is not delivered within 2 h (`HOLD_TIMEOUT_SEC`) and refunds the buyer; tested end to end with a 4 s timeout. The recorded run has no expired order |
 | “Steal” (higher bid replaces a claim) | 🔴 **Not built** | a stretch goal that did not make it into the build; on the roadmap |
 | Live video and comments | 🔴 **Mocked** | a self-drawn camera frame of the seller holding each item, with simulated comments |
@@ -125,7 +143,7 @@ The tags (V, S, I) behind these claims are in [docs/market.md](docs/market.md#co
 | Seller (merchant hub) | node 2 | issues hold invoices, settles and cancels them, pays the rider fee |
 | Rider | node 3 | receives the delivery fee |
 
-Channels: buyer → seller and seller → rider, funded on CKB testnet. The **hub** (`hub/`, Node 24, no framework) is the only component that talks to the nodes' JSON-RPC on `127.0.0.1`; the browser never reaches a node directly. The **web app** (`web/`, static, vanilla JS) shows four phones side by side (live, buyer, seller, rider), and each role also runs alone on a phone. The API contract is in [SPEC.md](SPEC.md).
+Channels: buyer → seller and seller → rider, funded on CKB testnet. The opening node funds the channel and the accepting node adds 100 CKB (fnn v0.10.1 requires it), so the 3,000 CKB buyer → seller channel is a 3,100 CKB funding cell on chain. The **hub** (`hub/`, Node 24, no framework) is the only component that talks to the nodes' JSON-RPC on `127.0.0.1`; the browser never reaches a node directly. The **web app** (`web/`, static, vanilla JS) shows four phones side by side (live, buyer, seller, rider), and each role also runs alone on a phone. The API contract is in [SPEC.md](SPEC.md).
 
 ### Order lifecycle
 
@@ -203,14 +221,22 @@ The delivered and refused rows were checked on the nodes' RPCs in a live browser
 
 ### Trust model
 
+<a id="trust-model"></a>
+
 | Actor | Can | Cannot |
 |---|---|---|
-| Seller | cancel a hold (refund the buyer) | take the money without the buyer's secret |
-| Buyer | refuse at the door (money returns) | pull money back while the hold is live, or fake a payment |
+| Seller | cancel a hold (the buyer keeps the money); **delay** that cancel until the TLC expires | take the money without the buyer's secret |
+| Buyer | refuse at the door (the hold is cancelled) | pull money back while the hold is live, or fake a payment |
 | Rider | prove payment offline; trigger settlement with the secret; collect the fee locked at pick-up | settle without the buyer's QR (a rider who scans and keeps the parcel is the same risk as a COD rider who keeps the cash) |
-| Hub operator | relay calls; in this demo it also runs the buyer's demo wallet | hold funds: they sit in channels, not in an account |
+| Hub operator | relay calls; **in this demo it runs all three nodes** (buyer's demo wallet, seller, rider) and so holds their keys | with the buyer's own wallet (production): take the buyer's money without the secret |
 
-Known limits: the exchange at the door is “QR for parcel”, so it needs the same face-to-face moment as COD; a lost buyer phone means a lost secret (the parcel returns like a failed COD; roadmap: encrypted backup); holds last 14 days at most. See [docs/market.md#risks](docs/market.md#risks).
+Known limits:
+
+- **A refund waits for the seller's cancel.** “Money back at once” holds when the seller node cancels the hold. A seller who never cancels, or a hub that is down, keeps the buyer's money locked until the buyer's TLC expires: at least 24 h with our `final_expiry_delta`, **36–324 h** in our measurements (payers add random padding), at most 14 days. The seller still cannot take it.
+- **A hosted seller node means custody.** Whoever runs the seller's node holds its key and the money it receives until payout. If Pa-Mine hosts merchant nodes (roadmap), Pa-Mine is custodian of the sellers' takings; the path without custody is a seller node whose key stays with the seller.
+- **Long holds lock liquidity on every hop.** The demo pays over a direct buyer → seller channel. Routed through an LSP, a multi-day hold ties up the same amount in every channel of the route for the whole hold (the known hold-invoice and jamming concern). Plan: direct channels to a merchant LSP, and a surcharge for long holds ([pricing](docs/go-to-market.md#5-pricing)).
+- **Offline hand-over, online settle.** If the rider stays offline past the hold timeout, the hub cancels both holds by default: the buyer keeps the money and the seller loses the parcel. The rider app has to sync within the timeout (2 h in the demo, days in production).
+- The exchange at the door is “QR for parcel”, so it needs the same face-to-face moment as COD; a lost buyer phone means a lost secret (the parcel returns like a failed COD; roadmap: encrypted backup); holds last 14 days at most. See [docs/market.md#risks](docs/market.md#risks).
 
 ## Run it locally
 
@@ -241,19 +267,19 @@ node record.mjs           # record a new run for Replay mode into web/data/
 
 - **Who:** Filipino live sellers (pre-loved, ukay-ukay, pasabuy), their buyers and their riders. Next: Indonesian COD sellers; a pilot in Kenya through the CKB community.
 - **Why now:** video commerce is about a quarter of Philippine e-commerce and growing; joy miners, down-payment scams and fake screenshots are everyday words there.
-- **Revenue idea:** 1 % of settled orders, nothing on refused ones, against COD fees of about 2–4 % and payouts days later.
+- **Revenue idea:** 1 % of settled orders, nothing on refused ones. For comparison, Indonesian couriers charge 2–4 % for COD and pay out days later (Philippine COD fees not verified yet).
 - **First users:** 20 hand-picked sellers who already ask for deposits; a “money locked until it arrives” badge in the live overlay; riders as a channel, because they are paid at the door.
 
 Details: [docs/market.md](docs/market.md) · [docs/go-to-market.md](docs/go-to-market.md) · [docs/user-validation.md](docs/user-validation.md)
 
 ## Roadmap
 
-| When | What |
-|---|---|
-| **Hackathon (Dec 2026)** | testnet demo: hold invoices with buyer-held secrets, offline door check, settle, refund, rider fee; replay site and video |
-| **Next 3 months** | buyer's own wallet (`fiber-js` browser node, then a hosted LSP for mobile); stablecoin amounts; “Steal” bids; 20-seller validation in the Philippines; Kenya testnet pilot |
-| **6 months** | mainnet pilot; offline-first rider app; encrypted secret backup with a release-only arbiter; return-shipping bond so refusals don't cost the seller |
-| **12 months** | hosted merchant nodes through an LSP for many sellers; pasabuy and pre-orders (holds up to 14 days); Indonesia COD; courier API; order history as a basis for seller credit |
+| When | Product | Users and market |
+|---|---|---|
+| **Hackathon (Dec 2026)** | testnet demo: hold invoices with buyer-held secrets, offline door check, settle, cancel, rider fee; replay site and video | desk research only; no interviews yet ([user-validation.md](docs/user-validation.md)) |
+| **3 months (March 2027)** | buyer's own browser wallet (`fiber-js`); offline-first rider app; stablecoin amounts on testnet; “Steal” bids | 20 seller, 10 buyer and 5 rider interviews in the Philippines; 10 sellers agree to a pilot; Kenya testnet pilot with 5 sellers and 5 riders |
+| **6 months (June 2027)** | mainnet pilot; mobile wallet through a hosted Fiber LSP; encrypted backup of the buyer's secret with a release-only arbiter; return-shipping bond so refusals don't cost the seller | 20 active sellers and their riders on mainnet (Kenya first, the Philippines when a funding path exists); one funding partner for buyers |
+| **12 months (December 2027)** | hosted merchant nodes for many sellers through an LSP; pasabuy pre-orders on holds of up to 14 days; courier API; order history as a basis for seller credit | 300 active sellers; Indonesia COD sellers as the second market |
 
 The plan, milestones and stop criteria are in [docs/go-to-market.md](docs/go-to-market.md#milestones).
 

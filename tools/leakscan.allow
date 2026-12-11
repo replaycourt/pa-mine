@@ -7,6 +7,8 @@
 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
 # Funding transaction of the buyer -> seller channel of the recorded run, on the CKB testnet explorer (README.md)
 0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb043
+# Preimage of order PM-1001 of the recorded run, public since its settle (README.md, "Verify it in 2 minutes")
+a5ccd603049ea49446e905ecd6fb0e72dadf3e89376921b203b2958163b8353f
 
 # Fiber and RUSD testnet scripts from config/testnet/config.yml of the fnn v0.10.1 release (lab/config/*.yml)
 # TYPE_ID code hash
