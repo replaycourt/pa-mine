@@ -21,7 +21,7 @@ Claim on live, pay at the door: money locked from "Mine" until the parcel is in 
 ## Project summary (≤ 100 words; this one is 99)
 
 ```text
-Pa-Mine ends ghost claims and payment scams in live selling. When a buyer types "Mine" in a Facebook or TikTok live, the price is locked in a Fiber hold invoice whose secret only the buyer's phone knows. At the door, the rider scans the buyer's QR, the app checks the secret offline with one hash, and the seller and the rider are paid in seconds. If the buyer refuses, the hold is cancelled and the money is back at once. No joy miners, no down-payment scams, no fake payment screenshots, no COD cash, and no escrow company holding anything.
+Pa-Mine ends ghost claims and payment scams in live selling. When a buyer types "Mine" in a Facebook or TikTok live, the price is locked in a Fiber hold invoice whose secret only the buyer's phone knows. At the door, the rider scans the buyer's QR, the app checks the secret offline with one hash, and the seller and the rider are paid in seconds. If the buyer refuses, the hold is cancelled and nothing is taken. No joy miners, no down-payment scams, no fake payment screenshots, no COD cash, and no escrow company holding anything.
 ```
 
 ## Problem
