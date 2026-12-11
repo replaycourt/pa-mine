@@ -72,7 +72,7 @@ Rules:
 6. Tell me about the last parcel that was refused or not picked up. Who paid for what?
 7. How long after delivery does COD money reach you? What do you do in the meantime?
 8. Who delivers for you? How is the rider paid?
-9. *(Demo: 60-second replay.)* What would you tell a buyer this does with their money?
+9. *(Demo: the 2-minute replay.)* What would you tell a buyer this does with their money?
 10. If this cost 1 % of each delivered order, would you use it on your next live? At what price would you stop?
 11. Would you run one test live with us? *(The commitment is the signal, not the answer to 10.)*
 
@@ -98,7 +98,7 @@ Rules:
 
 ### Phase 2 — concept and smoke tests
 
-- **Comprehension test:** after the 60-second replay, each person explains what happens to the money when the parcel is refused. Pass: ≥ 8 of 10 get it right (H3, H8).
+- **Comprehension test:** after the 2-minute replay, each person explains what happens to the money when the parcel is refused. Pass: ≥ 8 of 10 get it right (H3, H8).
 - **Badge smoke test:** a landing page with the live badge and a “join the pilot” form, shared by sellers who agree. We count sign-ups by channel; we do not buy traffic.
 
 ### Phase 3 — pilot lives

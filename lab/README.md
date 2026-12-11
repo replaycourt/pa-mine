@@ -8,7 +8,7 @@ This folder sets up the three Fiber nodes that Pa-Mine's Live mode runs against,
 | seller (node2) | issues, settles and cancels the hold invoices; pays the rider's fee | `http://127.0.0.1:8237` | `/ip4/127.0.0.1/tcp/8238` |
 | rider (node3) | receives the delivery fee | `http://127.0.0.1:8247` | `/ip4/127.0.0.1/tcp/8248` |
 
-Channels: **buyer → seller, 3,000 CKB** and **seller → rider, 1,000 CKB**. These are the hub's defaults, so the hub needs no configuration.
+Channels: **buyer → seller, 3,000 CKB** and **seller → rider, 1,000 CKB**, funded by the opening node. The accepting node adds 100 CKB to each (fnn v0.10.1 requires it), so on the CKB explorer the funding cells show 3,100 and 1,100 CKB. These are the hub's defaults, so the hub needs no configuration.
 
 Allow about 30 minutes. Most of it is waiting for the faucet and for the channels to confirm on CKB testnet.
 

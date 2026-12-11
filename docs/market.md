@@ -127,7 +127,7 @@ All figures are **I** (our illustration), using the demo order of ₱350.
 
 | Alternative | How it handles trust | Why sellers or buyers still suffer | Tag |
 |---|---|---|---|
-| Cash on delivery through couriers | the buyer pays cash at the door | 2–4 % fees, payout days later, nearly 15 % failed deliveries, cash risk for riders | S [4][15][26] |
+| Cash on delivery through couriers | the buyer pays cash at the door | 2–4 % fees at Indonesian couriers (Philippine rates not verified), payout days later, nearly 15 % failed deliveries, cash risk for riders | S [4][15][26] |
 | Pay first (e-wallet transfer, payment links such as Maya or PayMongo) | the buyer trusts the seller | non-delivery scams; screenshots can be faked; refunds depend on the seller | V [11], S [8][13] |
 | Down payment / deposit | splits the risk | buyers fear exactly this; it slows the live | S [12] |
 | Ban lists and “No joy miners” rules | social pressure | after the fact; does not pay the seller | V [10] |
@@ -157,8 +157,8 @@ All figures are **I** (our illustration), using the demo order of ₱350.
 
 ## Sources
 
-1. e-Conomy SEA 2025 (Google, Temasek, Bain), as reported by Newsbytes.PH, 26 Nov 2025: https://newsbytes.ph/2025/11/26/ph-digital-economy-to-hit-36b-in-2025-leads-sea-in-ai-adoption/ and BusinessMirror, 26 Nov 2025: https://businessmirror.com.ph/2025/11/26/phl-digital-economy-to-hit-36b-in-gmv-by-end-25-report/
-2. e-Conomy SEA 2026 (11th edition), as reported by GadgetGuide: https://www.gizguide.com/2026/11/ph-digital-economy-report.html
+1. e-Conomy SEA 2025 (Google, Temasek, Bain), as reported by Newsbytes.PH, 26 Nov 2025: https://newsbytes.ph/2025/11/26/ph-digital-economy-to-hit-36b-in-2025-leads-sea-in-ai-adoption/
+2. e-Conomy SEA 2026 (11th edition), as reported by GizGuide: https://www.gizguide.com/2026/11/ph-digital-economy-report.html
 3. Worldpay Global Payments Report 2026, as summarised by Fintech News Singapore (3 Apr 2026): https://fintechnews.sg/128337/e-commerce/southeast-asia-payment-methods-2026-global-payments-report/
 4. McKinsey (2022), “E-commerce is entering a new phase in Southeast Asia. Are logistics players prepared?” (“nearly 15 percent” failed deliveries where COD is the norm; the PDF timed out for us, the wording was confirmed in search excerpts and later coverage): https://www.mckinsey.com/~/media/mckinsey/industries/travel%20logistics%20and%20infrastructure/our%20insights/e%20commerce%20is%20entering%20a%20new%20phase%20in%20southeast%20asia%20are%20logistics%20players%20prepared/e-commerce-is-entering-a-new-phase-in-southeast-asia-are-logistics-players-prepared.pdf
 5. Ninja Van white paper on live selling (17 Jan 2023; over 1,000 sellers in six SEA markets), as reported by Newsbytes.PH: https://newsbytes.ph/2023/01/17/47-of-pinoy-live-sellers-conduct-sessions-daily-study-says/

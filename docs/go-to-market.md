@@ -85,7 +85,7 @@ The badge is the product's advertisement, shown to every viewer of every live:
 | Rider | free; receives the delivery fee set by the seller |
 | Later | a surcharge for long holds (pasabuy and pre-orders up to 14 days), because they lock liquidity longer |
 
-Why 1 %: below COD fees of 2–4 % and well below marketplace fee stacks, while covering the locked liquidity and routing ([unit economics](market.md#unit-economics)).
+Why 1 %: below the 2–4 % COD fees of Indonesian couriers (Philippine COD fees not verified yet) and well below marketplace fee stacks, while covering the locked liquidity and routing ([unit economics](market.md#unit-economics)).
 
 ## 6. Funnel and metrics
 
@@ -107,8 +107,8 @@ Why 1 %: below COD fees of 2–4 % and well below marketplace fee stacks, while 
 | By | Product | Users and market | Proof we expect |
 |---|---|---|---|
 | **3 months (March 2027)** | buyer's own browser wallet (`fiber-js`); offline-first rider app; stablecoin amounts on testnet; “Steal” bids | 20 seller, 10 buyer and 5 rider interviews in the Philippines; 10 sellers agree to a pilot; Kenya testnet pilot with 5 sellers and 5 riders | 200 testnet orders across real lives; the hypotheses in [user-validation.md](user-validation.md) answered |
-| **6 months (June 2027)** | mainnet pilot; mobile wallet through a hosted LSP; encrypted secret backup; return-shipping bond | 20 active sellers and their riders on mainnet (Kenya first, the Philippines when a funding path exists); one funding partner for buyers | 1,000 settled orders; claim → lock ≥ 60 %; 30-day seller retention ≥ 60 % |
-| **12 months (December 2027)** | hosted merchant nodes for many sellers through an LSP; pasabuy pre-orders; courier API | 300 active sellers; Indonesia COD sellers as the second market | 20,000 settled orders a month (≈ ₱8 M GMV at ₱400 average, ≈ ₱80,000 monthly revenue at 1 %) |
+| **6 months (June 2027)** | mainnet pilot; mobile wallet through a hosted Fiber LSP; encrypted backup of the buyer's secret with a release-only arbiter; return-shipping bond so refusals don't cost the seller | 20 active sellers and their riders on mainnet (Kenya first, the Philippines when a funding path exists); one funding partner for buyers | 1,000 settled orders; claim → lock ≥ 60 %; 30-day seller retention ≥ 60 % |
+| **12 months (December 2027)** | hosted merchant nodes for many sellers through an LSP; pasabuy pre-orders on holds of up to 14 days; courier API; order history as a basis for seller credit | 300 active sellers; Indonesia COD sellers as the second market | 20,000 settled orders a month (≈ ₱8 M GMV at ₱400 average, ≈ ₱80,000 monthly revenue at 1 %) |
 
 **What would make us stop or change course (I).**
 

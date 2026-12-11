@@ -13,7 +13,7 @@ Claim on live, pay at the door. When a buyer types "Mine" in a live-selling stre
 | Seller node (merchant, hub) | node2 | 127.0.0.1:8237 | Issues hold invoices, settles and cancels. |
 | Rider node | node3 | 127.0.0.1:8247 | Receives the delivery fee over a channel from node2. |
 
-Channels (all testnet, see `hub/LAB.md`):
+Channels (all testnet, see `hub/LAB.md`). The amounts are what the opening node funds; the accepting node adds 100 CKB, so the funding cells on CKB hold 600, 3,100 and 1,100 CKB:
 - node1 → node2: 500 CKB and 3,000 CKB, both private.
 - node2 → node3: 1,000 CKB, public.
 
@@ -96,7 +96,7 @@ The backend records real runs with `hub/record.mjs`. The web app replays them in
 - Visual quality matters as much as function, because humans judge the entry. The look is calm, trustworthy fintech ("mobile money": teal brand, gold for locked money, green for paid, line icons, tabular numbers, system fonts):
   - the live stream is a realistic, self-drawn camera frame, not a cartoon
   - motion only for state changes: a lock closes, a status chip changes, a balance counts, a card fades in
-- Mocked and labelled as such: the live video (a loop with simulated comments), the map and logistics, peso pricing, on- and off-ramps.
+- Mocked and labelled as such: the live stream (a self-drawn camera frame of the seller holding each item, with simulated comments), the map and logistics, peso pricing, on- and off-ramps.
 
 ## Privacy and publishing rules
 - Pseudonym only (`replaycourt`).

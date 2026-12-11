@@ -1,16 +1,8 @@
 # Pa-Mine — CKBoost submission texts
 
-Draft texts for the CKBoost submission, one block per field, ready to paste. The text inside each block is plain (no Markdown), so it pastes cleanly into a form.
+The texts of the CKBoost submission, one block per field, ready to paste. The text inside each block is plain (no Markdown), so it pastes cleanly into a form. All links are filled in: the hosted replay https://replaycourt.github.io/pa-mine/, the code https://github.com/replaycourt/pa-mine and the video https://replaycourt.github.io/pa-mine/media/pa-mine-demo.mp4.
 
-**Before pasting, replace the remaining placeholder:**
-
-| Placeholder | What goes there |
-|---|---|
-| `https://replaycourt.github.io/pa-mine/media/pa-mine-demo.mp4` | the demo video |
-
-Already filled in: the hosted replay https://replaycourt.github.io/pa-mine/ and the code https://github.com/replaycourt/pa-mine.
-
-The “real vs mocked” text below matches the build of 10 Dec 2026; check it again if the build changes.
+The “real vs mocked” text below matches the current build; check it again if the build changes.
 
 ---
 
@@ -58,14 +50,14 @@ Key facts (full sources and tags V/S/I in docs/market.md):
 - Maya, a Philippine payments company, calls joy reservers "especially common" in Philippine live selling and advises merchants to require payment first.
 - CICC: consumer fraud 35% of 2025 complaints; 86% of 2024 consumer-fraud complaints were non-delivery.
 Our sizing (an estimate): video commerce of roughly US$5.5-7B a year, of which about US$1.3-1.6B would be paid in cash at the door if it matched the 23% COD average. At a 1% fee that is a ceiling of about US$13-16M a year in the Philippines alone.
-Alternatives: COD (2-4% fees, payout days later), pay-first e-wallet transfers (scam risk, fake screenshots), deposits, marketplace checkouts (Shopee PH: 2.24% transaction fee plus about 8.5-10.5% commission), card holds (need a card, ~7 days). None gives an informal seller a payment that is locked but not yet taken.
+Alternatives: COD (2-4% fees at Indonesian couriers, Philippine rates not verified; payout days later), pay-first e-wallet transfers (scam risk, fake screenshots), deposits, marketplace checkouts (Shopee PH: 2.24% transaction fee plus about 8.5-10.5% commission), card holds (need a card, ~7 days). None gives an informal seller a payment that is locked but not yet taken.
 ```
 
 ## User validation
 
 ```text
 We have not run interviews or pilots yet, and we do not claim any. What we have is public evidence: news coverage of joy miners (PhilSTAR Life 2021, Interaksyon 2022), a payments company describing joy reservers and buyers who reject orders on delivery (Maya Business 2024), seller guides that call deposits standard practice, a reported fake GCash screenshot case (PhilNews 2026), riders losing money to fake orders (PhilNews 2020), fake M-PESA confirmations shown to sellers in Kenya (K24 2026), and a Fiber wallet pilot in Kenya whose users rated reliability lowest (Dular 2026).
-Our plan (docs/user-validation.md): 20 seller, 10 buyer and 5 rider interviews in the Philippines and 10 in Kenya, using past-behaviour questions and a commitment ask at the end; a comprehension test of the 60-second replay; a badge smoke test; then pilot lives that measure claim-to-lock, refusals at the door against each seller's own COD baseline, and refund and payout times. Eight hypotheses have pass/fail thresholds and decision rules written down before we start.
+Our plan (docs/user-validation.md): 20 seller, 10 buyer and 5 rider interviews in the Philippines and 10 in Kenya, using past-behaviour questions and a commitment ask at the end; a comprehension test of the 2-minute replay; a badge smoke test; then pilot lives that measure claim-to-lock, refusals at the door against each seller's own COD baseline, and refund and payout times. Eight hypotheses have pass/fail thresholds and decision rules written down before we start.
 ```
 
 ## Product-market fit
@@ -95,14 +87,14 @@ Members: replaycourt, a solo builder (product, code, design, documentation) work
 
 ```text
 https://replaycourt.github.io/pa-mine/
-The hosted site replays a real recorded run on Fiber testnet (the mode badge says "Replay"); the event ticker shows the real payment hashes and invoices of that run. Each role also opens alone on a phone: ?role=buyer, ?role=seller, ?role=rider, ?role=live. Live mode needs running Fiber nodes: the video shows one live order against our three testnet nodes with their RPC answers (2:08-2:27), and lab/README.md in the repository sets it up on testnet in about 30 minutes.
+The hosted site replays a real recorded run on Fiber testnet (the mode badge says "Replay"), about 2 minutes at 1x; the event log shows the real hold invoices, payment hashes and preimages of that run. Each role also opens alone on a phone: ?role=buyer, ?role=seller, ?role=rider, ?role=live. Live mode needs running Fiber nodes: the video shows one live order against our three testnet nodes with their RPC answers (at around 2:00), and lab/README.md in the repository sets it up on testnet in about 30 minutes.
 ```
 
 ## Video demonstration
 
 ```text
 https://replaycourt.github.io/pa-mine/media/pa-mine-demo.mp4
-2:50, captions only. It shows a full live run against three Fiber testnet nodes: claim, lock, ship, offline scan at the door, settle with seller and rider paid, the node-side log of the same order, and a refusal that cancels the hold and refunds the buyer.
+About 3 minutes, narrated by a synthetic voice (Piper TTS, made locally) with captions. Most of it replays the real testnet run recorded on 10 Dec 2026: claim, lock, ship, the offline scan at the door, settle with seller and rider paid, and a refusal that cancels the hold. One order, at around 2:00, runs live against our three Fiber testnet nodes, next to the nodes' own RPC answers. The refusal is from the recorded run.
 ```
 
 ## Code access
@@ -130,25 +122,25 @@ Stack: hub in Node 24 without a framework (the only component that talks to the 
 ## What is fully working and what is mocked
 
 ```text
-Real (Fiber testnet): three fnn nodes and their channels; hold invoices with an external SHA-256 hash; the secret created on the buyer's device; lock, settle (seller paid) and cancel (buyer refunded); the offline hash check in the rider app; the rider fee as a second hold with the same hash, released by the same secret; the hold timeout that cancels and refunds an undelivered order (tested end to end, not in the recorded replay); the event stream with real payment hashes; the recorded runs used by the hosted replay.
-Simulated: the buyer wallet is a node driven by our demo server ("demo wallet"); in production the buyer pays from their own Fiber wallet. The hosted site is a replay of a real recorded run; Live mode runs against our nodes; one live order is shown in the video (2:08-2:27) next to the nodes' RPC answers.
-Mocked: the live video and comments (a loop), the map and logistics, peso prices (testnet CKB stands in for a peso stablecoin at a fixed demo rate of 1 CKB = PHP 10, not the market price), on- and off-ramps, identities and phone numbers.
+Real (Fiber testnet): three fnn nodes and their channels; hold invoices with an external SHA-256 hash; the secret created on the buyer's device; lock, settle (seller paid) and cancel (buyer refunded); the offline hash check in the rider app; the rider fee as a second hold with the same hash, released by the same secret; the hold timeout that cancels and refunds an undelivered order (tested end to end, not in the recorded replay); the event stream with real payment hashes and invoices; the recorded runs used by the hosted replay.
+Simulated: the buyer wallet is a node driven by our demo server ("demo wallet"), shared by the three demo buyers; in production the buyer pays from their own Fiber wallet. The hosted site is a replay of a real recorded run; Live mode runs against our nodes; one live order is shown in the video (at around 2:00) next to the nodes' RPC answers.
+Mocked: the live stream (a self-drawn camera frame of the seller holding each item) and its comments, the map and logistics, peso prices (testnet CKB stands in for a peso stablecoin at a fixed demo rate of 1 CKB = PHP 10, not the market price), on- and off-ramps, identities and phone numbers.
 Not built: "Steal" (a higher bid replacing a claim) is on the roadmap, not in the demo.
 ```
 
 ## Future roadmap
 
 ```text
-3 months: buyer's own browser wallet (fiber-js); offline-first rider app; stablecoin amounts on testnet; "Steal" bids; interviews and a Kenya testnet pilot.
-6 months: mainnet pilot with 20 sellers; mobile wallet through a hosted Fiber LSP; encrypted backup of the buyer's secret with a release-only arbiter; a return-shipping bond so refusals don't cost the seller.
-12 months: hosted merchant nodes for many sellers through an LSP; pasabuy pre-orders on holds of up to 14 days; Indonesia COD sellers; a courier API; order history as a basis for seller credit.
+3 months (March 2027): buyer's own browser wallet (fiber-js); offline-first rider app; stablecoin amounts on testnet; "Steal" bids. Users and market: 20 seller, 10 buyer and 5 rider interviews in the Philippines; 10 sellers agree to a pilot; Kenya testnet pilot with 5 sellers and 5 riders.
+6 months (June 2027): mainnet pilot; mobile wallet through a hosted Fiber LSP; encrypted backup of the buyer's secret with a release-only arbiter; return-shipping bond so refusals don't cost the seller. Users and market: 20 active sellers and their riders on mainnet (Kenya first, the Philippines when a funding path exists); one funding partner for buyers.
+12 months (December 2027): hosted merchant nodes for many sellers through an LSP; pasabuy pre-orders on holds of up to 14 days; courier API; order history as a basis for seller credit. Users and market: 300 active sellers; Indonesia COD sellers as the second market.
 ```
 
 ## Go-to-market strategy
 
 ```text
 Two tracks. Track A proves demand where the pain is: 20 Filipino live sellers who already ask for deposits, free for three months, with the "money locked until it arrives" badge on every live and seeded promo balances for first-time buyers. Track B proves real payments where wallets already exist: a Kenya pilot through the CKB community with 5 sellers and 5 boda riders, testnet first, then small mainnet amounts.
-Pricing: 1% of settled orders, nothing on refused or expired orders; buyers and riders free. COD costs sellers 2-4% plus days of waiting.
+Pricing: 1% of settled orders, nothing on refused or expired orders; buyers and riders free. COD costs sellers 2-4% at Indonesian couriers (Philippine rates not verified) plus days of waiting.
 Milestones: 3 months, interviews done and 200 testnet orders across real lives; 6 months, 20 active sellers on mainnet and 1,000 settled orders; 12 months, 300 active sellers and 20,000 settled orders a month.
 We stop or change course if fewer than 5 of 20 sellers report unpaid claims, if fewer than 30% of claims lock money even with promo balances, or if no funding path for Philippine buyers appears within six months (then Kenya and CKB-native sellers come first).
 ```

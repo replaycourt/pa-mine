@@ -1,6 +1,6 @@
 # Pa-Mine web app
 
-The judge and demo view of Pa-Mine: four phones side by side (live stream, buyer, seller, rider) and a ticker of Fiber events. It replays a real Fiber testnet run, or talks to a running hub. Static files only: vanilla JS modules and CSS, no build step, no runtime requests to third parties.
+The judge and demo view of Pa-Mine: four phones side by side (live stream, buyer, seller, rider; two by two on portrait tablets) and a ticker of Fiber events. It replays a real Fiber testnet run, or talks to a running hub. Static files only: vanilla JS modules and CSS, no build step, no runtime requests to third parties.
 
 ## Open it
 
@@ -15,7 +15,7 @@ Any static host works too (for example GitHub Pages). The page opens with a thre
 
 | URL parameter | Meaning |
 |---|---|
-| `?role=live\|buyer\|seller\|rider` | one phone, full screen on mobile, with a tab bar for the other roles |
+| `?role=live\|buyer\|seller\|rider` | one phone, full screen on mobile, with a tab bar for the other roles (narrow screens get this layout without the parameter) |
 | `?mode=replay\|live` | data source (default `replay`) |
 | `?run=<file>` | a recording in `data/` (default: `default` in `data/runs.json`) |
 | `?hub=<url>` | hub base URL for Live mode (default `http://127.0.0.1:8790`, or the page's own origin when the hub serves it) |
@@ -28,6 +28,7 @@ The badge at the top always says which mode is on. Click it to switch.
 
 - **Replay** (default). Plays `data/run-*.json` in the recording format of `../SPEC.md` at 1×, 2× or 4×, with pause, restart and chapter marks to jump to.
   - Steps that a person causes in the real flow (Mine, Book rider, the hand-over, a refusal) wait for a tap on the highlighted button. The autopilot taps for you after a few seconds.
+  - With one phone on screen and the autopilot off (**Let me tap** on a phone), the app switches to the phone whose turn it is, once per step; the hint in the top bar has a button back to it.
   - Idle gaps longer than 4 s are shortened.
   - The badge reads "real testnet run" for recordings and "sample data" for `run-sample.json`.
 - **Live**. Talks to the hub through REST and Server-Sent Events (`/api/catalog`, `/api/state`, `/api/events`, `POST /api/orders…`).
@@ -49,7 +50,11 @@ To add a recording, put `run-<date>.json` into `data/` and list it in `data/runs
 
 ## Scanning the QR
 
-**Simulate scan** takes the buyer's code from the replay, or from this browser in Live mode. **Camera** uses the browser's `BarcodeDetector`, which Chrome has on Android and macOS; elsewhere use **Paste code**. **Try a fake code** shows the check failing.
+**Simulate scan** takes the buyer's code from the replay, or from this browser in Live mode. **Camera** uses the browser's `BarcodeDetector`, which Chrome has on Android and macOS; elsewhere use **Paste code**. **Try a fake code** shows the check failing: the code is read (a neutral row, because 32 bytes alone prove nothing), its hash differs, and the parcel stays with the rider.
+
+## Event log
+
+**Event log** (in the ticker; on phones, the list icon in the top bar) lists every event of the run: the hold invoices (`fibt…`, click to copy), payment hashes, preimages, the payment state of each leg and the channel funding transactions with links to the CKB testnet explorer. A **Held** line marks the lock: the receiving node reports the hold invoice as `Received` while the payer's payment stays `Inflight`.
 
 The check uses WebCrypto. A page served over plain http on a LAN has no `crypto.subtle`; it then falls back to a bundled SHA-256 and says so on screen.
 
