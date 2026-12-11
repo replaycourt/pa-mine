@@ -333,10 +333,10 @@ function finale(show) {
       <b class="fin-h">${sample ? 'That was sample data in the recording format.' : 'That was a real Fiber testnet run.'}</b>
       <div class="fin-stats">
         <div class="paid"><span class="fs-k">${icon('checkCircle')}Delivered</span><b>${delivered}</b><span>seller paid ${php(store.paidPhp())}</span></div>
-        <div class="back"><span class="fs-k">${icon('undo')}Refused</span><b>${refused}</b><span>${php(store.refundedPhp())} back at once</span></div>
+        <div class="back"><span class="fs-k">${icon('undo')}Refused</span><b>${refused}</b><span>${php(store.refundedPhp())} hold cancelled</span></div>
         <div><span class="fs-k">${icon('scooter')}Rider fees</span><b>${php(store.riderFeesPhp())}</b><span>no cash</span></div>
       </div>
-      <p>${sample ? 'Hashes in this sample are random.' : 'Every lock, release and refund above was a Fiber hold invoice; payment hashes and channel outpoints are in the event log.'}</p>
+      <p>${sample ? 'Hashes in this sample are random.' : 'Every lock, release and cancellation above was a Fiber hold invoice; payment hashes and channel outpoints are in the event log.'}</p>
       <div class="fin-cta">
         <button type="button" class="btn btn-primary" data-fin="again">${icon('restart')}Play again</button>
         <button type="button" class="btn btn-ghost" data-fin="tap">${icon('hand')}Replay, I tap</button>

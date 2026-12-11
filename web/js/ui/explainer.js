@@ -41,7 +41,7 @@ export function showIntro({ onWatch, onTap, live = false } = {}) {
             <span class="ill-chip green">${icon('checkCircle')}Code matches</span>
           </div>
           <b><i>3</i>Scan at the door</b>
-          <p>The rider's phone checks your code offline. Match: the seller is paid in seconds. Refused: the money goes back at once.</p>
+          <p>The rider's phone checks your code offline. Match: the seller is paid in seconds. Refused: the hold is cancelled and nothing is taken.</p>
         </li>
       </ol>
       <div class="intro-cta">

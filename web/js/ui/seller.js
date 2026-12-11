@@ -11,7 +11,7 @@ const CHIP = {
   locked: ['Buyer paid · locked', 'locked', 'lock'],
   shipped: ['With rider', 'ride', 'scooter'],
   delivered: ['Paid', 'paid', 'check'],
-  refused: ['Refunded', 'neutral', 'undo'],
+  refused: ['Cancelled', 'neutral', 'undo'],
   expired: ['Expired', 'neutral', 'clock'],
 };
 
@@ -65,7 +65,7 @@ export function mountSeller(root, app) {
     if (o.state === 'shipped') status = `${esc(riderName(o.rider))} is delivering · ${price} still locked`;
     if (o.state === 'delivered') status = `+${price} settled to your node`;
     if (o.state === 'refused') status = 'Refused at the door · back in stock';
-    if (o.state === 'expired') status = 'Hold expired · buyer refunded';
+    if (o.state === 'expired') status = 'Hold expired · cancelled, nothing taken';
     const when = at(o, 'claimed') || hhmmss(o.createdAt);
     return `<article class="card o-card st-${o.state}" data-order="${esc(o.id)}">
       <div class="o-row">${itemArt(o.itemId, o.title)}

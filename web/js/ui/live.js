@@ -196,7 +196,7 @@ export function mountLive(root, app) {
         addSys('lock', `${php(order.pricePhp)} locked for ${who(order)}`, 'Seller gets it at delivery', 'locked');
       }
       if (order && ev.type === 'order.delivered' && !info.instant && !info.same) addSys('checkCircle', `Delivered to ${who(order)}`, `${SELLER.short} received ${php(order.pricePhp)}`, 'paid');
-      if (order && ev.type === 'order.refused' && !info.instant && !info.same) addSys('undo', `${who(order)} refused at the door`, `${php(order.pricePhp)} back to the buyer · back in stock`, 'back');
+      if (order && ev.type === 'order.refused' && !info.instant && !info.same) addSys('undo', `${who(order)} refused at the door`, `Hold cancelled, ${php(order.pricePhp)} never taken · back in stock`, 'back');
       renderPinned(!info.instant);
       renderStrip();
     },
