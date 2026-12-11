@@ -34,7 +34,7 @@ export function mountControls(root, app) {
     <b class="pop-h">Data source</b>
     <label class="opt"><input type="radio" name="pm-mode" value="replay"><span><b>Replay</b> a recorded Fiber testnet run<small>What the hosted page shows. Works anywhere, no wallet needed.</small></span></label>
     <select class="pop-run" aria-label="Recorded run"></select>
-    <label class="opt"><input type="radio" name="pm-mode" value="live"><span><b>Live</b>: talk to a Pa-Mine hub<small>REST + Server-Sent Events from the hub that drives the Fiber nodes.</small></span></label>
+    <label class="opt"><input type="radio" name="pm-mode" value="live"><span><b>Live</b>: talk to a Pa-Mine hub<small>Real Fiber testnet nodes, driven by a Pa-Mine hub. A public hub runs until judging ends.</small></span></label>
     <input class="pop-hub" type="url" spellcheck="false" aria-label="Hub URL" placeholder="http://127.0.0.1:8790">
     <div class="pop-row"><button type="button" class="btn btn-primary apply">Apply</button><button type="button" class="btn btn-ghost cancel">Cancel</button></div>
   </div>`);
@@ -92,7 +92,7 @@ export function mountControls(root, app) {
       } else {
         pill.dataset.state = s.connected ? 'ok' : s.error ? 'err' : 'wait';
         $('.mp-name', pill).textContent = 'Live';
-        $('.mode-txt', pill).innerHTML = `<span class="md-long">${esc(s.hub.replace(/^https?:\/\//, ''))} · </span>${s.connected ? 'connected' : s.error ? esc(s.error) : 'connecting…'}`;
+        $('.mode-txt', pill).innerHTML = `<span class="md-long">${app.publicHub && s.hub === app.publicHub ? 'Public testnet hub' : esc(s.hub.replace(/^https?:\/\//, ''))} · </span>${s.connected ? 'connected' : s.error ? esc(s.error) : 'connecting…'}`;
       }
     },
     meta(m) {

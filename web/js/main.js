@@ -28,10 +28,14 @@ const TAB_ICON = { live: 'live', buyer: 'wallet', seller: 'store', rider: 'scoot
 const params = new URLSearchParams(location.search);
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem('pamine.settings') || '{}'); } catch { saved = {}; }
+// The hub serves web/ itself on port 8790 or behind a quick tunnel (*.trycloudflare.com); then the page's own origin is the hub.
+const sameOriginHub = location.port === '8790' || location.hostname.endsWith('.trycloudflare.com');
+const isTunnel = (u) => { try { return new URL(u).hostname.endsWith('.trycloudflare.com'); } catch { return false; } };
+// Elsewhere (GitHub Pages) data/live.json names the public testnet hub. A saved tunnel address is stale once the tunnel restarts.
+const useHubFile = !params.get('hub') && !sameOriginHub && (!saved.hub || isTunnel(saved.hub));
 const settings = {
   mode: params.get('mode') || saved.mode || 'replay',
-  // The hub serves web/ itself on port 8790 or behind a quick tunnel (*.trycloudflare.com); then the page's own origin is the hub.
-  hub: params.get('hub') || saved.hub || (location.port === '8790' || location.hostname.endsWith('.trycloudflare.com') ? location.origin : 'http://127.0.0.1:8790'),
+  hub: params.get('hub') || saved.hub || (sameOriginHub ? location.origin : 'http://127.0.0.1:8790'),
   run: params.get('run') || null,
 };
 const ROLE = ROLES.includes(params.get('role')) ? params.get('role') : null;
@@ -131,14 +135,28 @@ async function loadRuns() {
   return settings.run || 'run-sample.json';
 }
 
+/** The public testnet hub from data/live.json (https only), or null. */
+async function loadPublicHub() {
+  try {
+    const r = await fetch('data/live.json', { cache: 'no-cache' });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return typeof j.hub === 'string' && /^https:\/\/[^/\s]+$/.test(j.hub) ? j.hub : null;
+  } catch { return null; }
+}
+
 app.applySettings = (next) => {
   const s = { ...settings, ...next };
-  try { localStorage.setItem('pamine.settings', JSON.stringify({ mode: s.mode, hub: s.hub })); } catch { /* ignore */ }
+  // The public hub is neither saved nor put in the link: data/live.json always names its current address.
+  const pub = !!app.publicHub && s.hub === app.publicHub;
+  try { localStorage.setItem('pamine.settings', JSON.stringify({ mode: s.mode, hub: pub ? undefined : s.hub })); } catch { /* ignore */ }
   const u = new URL(location.href);
   u.searchParams.set('mode', s.mode);
-  if (s.mode === 'live') { u.searchParams.set('hub', s.hub); u.searchParams.delete('run'); } else { u.searchParams.delete('hub'); if (s.run) u.searchParams.set('run', s.run); }
+  u.searchParams.delete('intro'); // switching the data source does not show the intro again
+  if (s.mode === 'live') { if (pub) u.searchParams.delete('hub'); else u.searchParams.set('hub', s.hub); u.searchParams.delete('run'); } else { u.searchParams.delete('hub'); if (s.run) u.searchParams.set('run', s.run); }
   location.href = u.toString();
 };
+app.goLive = () => app.applySettings({ mode: 'live', hub: app.publicHub });
 
 app.setSpeed = (s) => {
   speed = s;
@@ -373,6 +391,7 @@ function finale(show) {
         <button type="button" class="btn btn-primary" data-fin="again">${icon('restart')}Play again</button>
         <button type="button" class="btn btn-ghost" data-fin="tap">${icon('hand')}Replay, I tap</button>
         <button type="button" class="btn btn-ghost" data-fin="log">${icon('list')}Event log</button>
+        ${app.publicHub ? `<button type="button" class="btn btn-ghost" data-fin="live">${icon('live')}Try it live</button>` : ''}
       </div>
     </div></div>`);
   stage.append(finaleEl);
@@ -384,6 +403,7 @@ function finale(show) {
     if (a === 'again') { app.setAutopilot(true); app.adapter.restart(); }
     if (a === 'tap') { app.setAutopilot(false); app.adapter.restart(); }
     if (a === 'log') { finale(false); ticker.open(); }
+    if (a === 'live') app.goLive();
   });
   setTimeout(() => finaleEl && $('[data-fin="again"]', finaleEl)?.focus(), 50);
 }
@@ -394,6 +414,8 @@ let ticker;
 
 async function boot() {
   let adapter;
+  app.publicHub = sameOriginHub ? null : await Promise.race([loadPublicHub(), new Promise((r) => setTimeout(() => r(null), 2500))]);
+  if (app.publicHub && useHubFile) settings.hub = app.publicHub;
   if (settings.mode === 'live') {
     adapter = new LiveAdapter({ hub: settings.hub, buyer: BUYER.handle, rider: RIDER.handle, poll: params.get('poll') === '1' ? true : params.get('poll') === '0' ? false : undefined });
   } else {
@@ -464,6 +486,8 @@ function showIntroThen(after) {
   const live = app.adapter.mode === 'live';
   showIntro({
     live,
+    publicHub: !live && !!app.publicHub,
+    onLive: () => app.goLive(),
     onWatch: () => { app.setAutopilot(true); after && after(); },
     onTap: () => { app.setAutopilot(false); after && after(); },
   });

@@ -87,7 +87,7 @@ Members: replaycourt, a solo builder (product, code, design, documentation) work
 
 ```text
 https://replaycourt.github.io/pa-mine/
-The hosted site replays a real recorded run on Fiber testnet (the mode badge says "Replay"), about 2 minutes at 1x; the event log shows the real hold invoices, payment hashes and preimages of that run. Each role also opens alone on a phone: ?role=buyer, ?role=seller, ?role=rider, ?role=live. Live mode needs running Fiber nodes: the video shows one live order against our three testnet nodes with their RPC answers (at around 2:00), and lab/README.md in the repository sets it up on testnet in about 30 minutes.
+The hosted site replays a real recorded run on Fiber testnet (the mode badge says "Replay"), about 2 minutes at 1x; the event log shows the real hold invoices, payment hashes and preimages of that run. Live mode on testnet: https://replaycourt.github.io/pa-mine/?mode=live talks to a public hub with three Fiber testnet nodes until judging ends; every claim, lock, settle and refusal there is a real hold invoice. Each role also opens alone on a phone: ?role=buyer, ?role=seller, ?role=rider, ?role=live. lab/README.md in the repository sets up the same nodes on testnet in about 30 minutes.
 ```
 
 ## Video demonstration
@@ -123,7 +123,7 @@ Stack: hub in Node 24 without a framework (the only component that talks to the 
 
 ```text
 Real (Fiber testnet): three fnn nodes and their channels; hold invoices with an external SHA-256 hash; the secret created on the buyer's device; lock, settle (seller paid) and cancel (buyer refunded); the offline hash check in the rider app; the rider fee as a second hold with the same hash, released by the same secret; the hold timeout that cancels and refunds an undelivered order (tested end to end, not in the recorded replay); the event stream with real payment hashes and invoices; the recorded runs used by the hosted replay.
-Simulated: the buyer wallet is a node driven by our demo server ("demo wallet"), shared by the three demo buyers; in production the buyer pays from their own Fiber wallet. The hosted site is a replay of a real recorded run; Live mode runs against our nodes; one live order is shown in the video (at around 2:00) next to the nodes' RPC answers.
+Simulated: the buyer wallet is a node driven by our demo server ("demo wallet"), shared by the three demo buyers; in production the buyer pays from their own Fiber wallet. The hosted site replays a real recorded run and offers Live mode against our public testnet hub (https://replaycourt.github.io/pa-mine/?mode=live); one live order is also shown in the video (at around 2:00) next to the nodes' RPC answers.
 Mocked: the live stream (a self-drawn camera frame of the seller holding each item) and its comments, the map and logistics, peso prices (testnet CKB stands in for a peso stablecoin at a fixed demo rate of 1 CKB = PHP 10, not the market price), on- and off-ramps, identities and phone numbers.
 Not built: "Steal" (a higher bid replacing a claim) is on the roadmap, not in the demo.
 ```

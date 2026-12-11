@@ -18,7 +18,8 @@ Any static host works too (for example GitHub Pages). The page opens with a thre
 | `?role=live\|buyer\|seller\|rider` | one phone, full screen on mobile, with a tab bar for the other roles (narrow screens get this layout without the parameter) |
 | `?mode=replay\|live` | data source (default `replay`) |
 | `?run=<file>` | a recording in `data/` (default: `default` in `data/runs.json`) |
-| `?hub=<url>` | hub base URL for Live mode (default `http://127.0.0.1:8790`, or the page's own origin when the hub serves it) |
+| `?hub=<url>` | hub base URL for Live mode (default `http://127.0.0.1:8790`, or the page's own origin when the hub serves it; elsewhere the public hub named in `data/live.json`) |
+| `?poll=1`, `?poll=0` | Live mode: poll `/api/events/poll` every 2 s instead of the event stream, or never. Default: poll on `*.trycloudflare.com`, whose quick tunnels do not pass Server-Sent Events |
 | `?speed=1\|2\|4`, `?autopilot=0`, `?seek=<event index>` | replay controls |
 | `?intro=0\|1`, `?motion=off` | skip or force the explainer; turn motion off |
 
@@ -31,7 +32,7 @@ The badge at the top always says which mode is on. Click it to switch.
   - With one phone on screen and the autopilot off (**Let me tap** on a phone), the app switches to the phone whose turn it is, once per step; the hint in the top bar has a button back to it.
   - Idle gaps longer than 4 s are shortened.
   - The badge reads "real testnet run" for recordings and "sample data" for `run-sample.json`.
-- **Live**. Talks to the hub through REST and Server-Sent Events (`/api/catalog`, `/api/state`, `/api/events`, `POST /api/orders…`).
+- **Live**. Talks to the hub through REST and Server-Sent Events (`/api/catalog`, `/api/state`, `/api/events`, `POST /api/orders…`), or by polling `/api/events/poll` behind a quick tunnel.
   - Mine creates a 32-byte secret with WebCrypto on this device and sends only its sha256 to the hub. The secret stays in `localStorage` until the QR is shown.
   - The rider phone checks `sha256(secret) == payment_hash` locally before it calls `deliver`.
 

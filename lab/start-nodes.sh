@@ -40,6 +40,7 @@ if [ -n "${FIBER_LAB_WRAPPER:-}" ]; then
 fi
 
 export RUST_LOG="${RUST_LOG:-info}"
+export NO_COLOR="${NO_COLOR:-1}" # plain logs, no ANSI colour codes
 pids=()
 : > "$LAB/logs/nodes.pids"
 for role in $roles; do

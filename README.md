@@ -14,6 +14,7 @@ Money locked from the moment a buyer types “Mine”, released only when the pa
 
 <p align="center">
   <a href="https://replaycourt.github.io/pa-mine/"><b>▶ Try the replay</b></a> ·
+  <a href="https://replaycourt.github.io/pa-mine/?mode=live"><b>● Try it live</b></a> ·
   <a href="https://replaycourt.github.io/pa-mine/media/pa-mine-demo.mp4"><b>▶ Watch the video</b></a> ·
   <a href="#real-vs-mocked">Real vs mocked</a> ·
   <a href="#technical-breakdown">How it uses Fiber</a> ·
@@ -33,7 +34,7 @@ Money locked from the moment a buyer types “Mine”, released only when the pa
 | **2. Open the event log** | *Event log* (bottom right; on a phone, the list icon in the top bar). Each claim shows its `fibt…` hold invoice and payment hash (click to copy). The **Held** lines are the lock itself: the seller node reports the hold invoice as `Received` while the buyer's payment stays `Inflight`. |
 | **3. Check one secret** | Order PM-1001 settled with the preimage `0xa5ccd603…8163b8353f` (full value in the log). Its sha256 is the order's payment hash `0x9590153c…a589c4d568`; the one-liner is below the table. |
 | **4. Check the channel on CKB** | [Funding transaction of the buyer → seller channel](https://testnet.explorer.nervos.org/transaction/0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb043) that carried the recorded payments: one **3,100 CKB** funding cell, made of 3,000 CKB from the buyer's node and the 100 CKB that fnn v0.10.1 requires from the accepting seller node. The cell is still live, so the channel is open. |
-| **5. See it live** | The **[video](https://replaycourt.github.io/pa-mine/media/pa-mine-demo.mp4)** (about 3 minutes, narrated) shows, at around 2:00, one order in **Live mode** on three running fnn testnet nodes, next to their own RPC answers (invoice `Received` → `Paid`, payment `Inflight` → `Success`). Chapters: [video script](docs/video-script.md#shot-list-and-narration). To run it yourself: [lab/README.md](lab/README.md). |
+| **5. See it live** | **[Live mode on testnet](https://replaycourt.github.io/pa-mine/?mode=live)** talks to a public hub that drives three fnn testnet nodes, until judging ends: tap *Mine*, book the rider and scan the code yourself; every step is a real hold invoice. The **[video](https://replaycourt.github.io/pa-mine/media/pa-mine-demo.mp4)** (about 3 minutes, narrated) shows, at around 2:00, one order in **Live mode** on three running fnn testnet nodes, next to their own RPC answers (invoice `Received` → `Paid`, payment `Inflight` → `Success`). Chapters: [video script](docs/video-script.md#shot-list-and-narration). To run it yourself: [lab/README.md](lab/README.md). |
 
 ```bash
 node -e "console.log(require('crypto').createHash('sha256').update(Buffer.from('a5ccd603049ea49446e905ecd6fb0e72dadf3e89376921b203b2958163b8353f','hex')).digest('hex'))"
@@ -121,7 +122,7 @@ The tags (V, S, I) behind these claims are in [docs/market.md](docs/market.md#co
 | Offline check at the door | ✅ **Real** | the rider app compares `sha256(secret)` with the cached `payment_hash` without network |
 | Rider fee paid on delivery | ✅ **Real** | a second hold invoice on the rider node with the **same** payment hash, paid by the seller node when the rider picks up the parcel; the buyer's secret releases both (see [Rider payout](#rider-payout)) |
 | Event ticker and log with payment hashes, invoices and preimages | ✅ **Real** | from the hub's event stream, or from the recorded run in Replay mode; the log copies the full `fibt…` invoices |
-| Hosted interface | 🟡 **Replay of a real run** | the static site replays a recorded testnet run; there is no hosted Live mode. Live mode needs running nodes and the hub: one live order is shown in the video (at around 2:00, with the nodes' RPC answers), and [lab/](lab/README.md) sets it up on your machine |
+| Hosted interface | ✅ **Replay and Live** | the static site replays a recorded testnet run. [Live mode](https://replaycourt.github.io/pa-mine/?mode=live) talks to a public hub with three fnn testnet nodes, reached through a Cloudflare quick tunnel and running until judging ends; [`web/data/live.json`](web/data/live.json) names its current address. Per-IP limits and at most five open orders keep it usable for everyone. [lab/](lab/README.md) sets up the same on your machine |
 | Buyer wallet | 🟡 **Simulated custody** | the demo server drives the buyer's node (“demo wallet”), and all three demo buyers pay from it; the buyer phone labels it as a shared demo wallet. In production the buyer pays from their own Fiber wallet |
 | Hold timeout → `expired` | ✅ **Real, not in the replay** | the hub cancels both holds of an order that is not delivered within 2 h (`HOLD_TIMEOUT_SEC`) and refunds the buyer; tested end to end with a 4 s timeout. The recorded run has no expired order |
 | “Steal” (higher bid replaces a claim) | 🔴 **Not built** | a stretch goal that did not make it into the build; on the roadmap |
@@ -261,7 +262,7 @@ node record.mjs           # record a new run for Replay mode into web/data/
 
 - **Fiber nodes:** [lab/README.md](lab/README.md), including the lab tests. Lab results: [hub/LAB.md](hub/LAB.md).
 - **Hub:** [hub/README.md](hub/README.md) has the environment variables and the API.
-- **Web app:** [web/README.md](web/README.md) has the URL parameters (`?mode`, `?role`, `?run`, `?hub`). Live mode talks to the hub (default `http://127.0.0.1:8790`); Replay mode plays `web/data/run-*.json`.
+- **Web app:** [web/README.md](web/README.md) has the URL parameters (`?mode`, `?role`, `?run`, `?hub`). Live mode talks to the hub (default `http://127.0.0.1:8790`; on the hosted site the public hub named in `web/data/live.json`); Replay mode plays `web/data/run-*.json`.
 
 ## Market and go-to-market
 

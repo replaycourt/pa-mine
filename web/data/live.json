@@ -1,0 +1,5 @@
+{
+  "hub": "https://jesus-simpsons-commissioners-wilson.trycloudflare.com",
+  "network": "testnet",
+  "note": "Public Pa-Mine hub with three Fiber testnet nodes, running until the hackathon judging ends. The address changes when the tunnel restarts; this file names the current one."
+}

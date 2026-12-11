@@ -10,7 +10,7 @@ export function introSeen() {
   try { return localStorage.getItem(SEEN) === '1'; } catch { return false; }
 }
 
-export function showIntro({ onWatch, onTap, live = false } = {}) {
+export function showIntro({ onWatch, onTap, onLive, live = false, publicHub = false } = {}) {
   const prevFocus = document.activeElement;
   const node = el(`<div class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
     <div class="intro-card">
@@ -48,7 +48,8 @@ export function showIntro({ onWatch, onTap, live = false } = {}) {
         <button type="button" class="btn btn-primary btn-lg watch">${icon('play')}${live ? 'Open the studio' : 'Watch it play'}</button>
         ${live ? '' : `<button type="button" class="btn btn-ghost btn-lg tap">${icon('hand')}Let me tap</button>`}
       </div>
-      <p class="intro-foot">${live ? 'Live mode: actions go to your Pa-Mine hub and real Fiber testnet nodes.' : 'Replays a recorded Fiber testnet run.'} Testnet CKB stands in for a peso stablecoin at a demo rate (1 CKB = ₱10, not the market price); the stream, map and personas are simulated.</p>
+      ${publicHub ? '<p class="intro-live">Or <button type="button" class="linkish go-live">try it live</button>: a public hub with three Fiber testnet nodes runs until judging ends.</p>' : ''}
+      <p class="intro-foot">${live ? 'Live mode: your taps go to a Pa-Mine hub and real Fiber testnet nodes.' : 'Replays a recorded Fiber testnet run.'} Testnet CKB stands in for a peso stablecoin at a demo rate (1 CKB = ₱10, not the market price); the stream, map and personas are simulated.</p>
     </div>
   </div>`);
   document.body.append(node);
@@ -63,6 +64,7 @@ export function showIntro({ onWatch, onTap, live = false } = {}) {
   };
   $('.watch', node).addEventListener('click', () => close(onWatch));
   $('.tap', node)?.addEventListener('click', () => close(onTap));
+  $('.go-live', node)?.addEventListener('click', () => close(onLive));
   node.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') close(onWatch);
     if (e.key === 'Tab') {

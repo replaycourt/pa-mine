@@ -610,6 +610,9 @@ body.modal-open .cue-bubble { display: none; }
 .ill:has(.ill-qr) { flex-direction: row; gap: 12px; }
 .intro-cta { display: flex; gap: 10px; justify-content: center; }
 .intro-foot { margin-top: 12px; text-align: center; font-size: 12px; color: var(--ink-2); }
+.intro-live { margin-top: 12px; text-align: center; font-size: 13px; color: var(--ink-2); }
+.linkish { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--teal); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.linkish:hover { text-decoration-thickness: 2px; }
 
 /* ---------- end of replay ---------- */
 .finale { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(236, 241, 239, .7); backdrop-filter: blur(2px); animation: fadeIn .3s ease-out; }

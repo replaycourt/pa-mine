@@ -114,6 +114,8 @@ node tools/open-channel.mjs --from seller --to rider --ckb 1000 --public true
 
 Each command connects the peers, calls `open_channel`, prints the state changes and ends with `channel-ready` once the funding transaction is confirmed, typically after 50–90 seconds. The accepting node adds its 100 CKB share by itself. `node tools/status.mjs` now shows both channels as `ChannelReady`.
 
+`channel-ready` reports `local 2900 CKB, remote 0 CKB` for the buyer channel: 100 CKB of each side's funding stays locked as a reserve and cannot be spent. The seller likewise has 900 CKB to spend on the rider channel.
+
 ## 6. Optional: run the lab tests
 
 They move a few testnet CKB over the new channels, and print and record what Fiber does. The results of our runs are in [`../hub/LAB.md`](../hub/LAB.md).
@@ -140,7 +142,7 @@ Every delivered order moves CKB from the buyer to the seller and the rider. `nod
 
 ## 8. Open Live mode
 
-Open **http://127.0.0.1:8790/?mode=live**, the web app served by the hub. The badge at the top says *Live*.
+Open **http://127.0.0.1:8790/?mode=live**, the web app served by the hub. The badge at the top says *Live*. The page talks to the hub once you close the intro with **Open the studio** (or add `&intro=0`).
 
 - Tap **Mine** on the buyer phone: your browser makes the secret, the hub creates a hold invoice for its hash on the seller node, and the demo wallet pays it (**locked**).
 - **Book rider** on the seller phone locks the rider's fee with the same hash on the rider node (**shipped**).
@@ -153,6 +155,8 @@ Open **http://127.0.0.1:8790/?mode=live**, the web app served by the hub. The ba
 Ctrl+C in the `start-nodes.sh` terminal stops the nodes: they get the interrupt and time to shut down. `./stop-nodes.sh` does the same from another terminal and, as a last resort, force-stops any fnn process that still runs from `bin/`. On Windows a node stopped from outside its terminal ends at once, so prefer Ctrl+C while channels are open.
 
 `./start-nodes.sh` brings the nodes back with their channels. Stop the hub before the nodes.
+
+**Unattended operation.** `start-nodes.sh` runs in the foreground and does not restart a node that crashes or a machine that reboots. For a demo that runs for days, start the nodes and the hub under a supervisor (systemd, a scheduled task or launchd) that restarts them. First copy `config/<role>.yml` to `nodes/<role>/config.yml` (the script prefers that file) and turn on `store_sync_writes: true` there, so a hard stop cannot lose channel state. For a hub reachable from the internet, set `HUB_PUBLIC=1`: [`../hub/README.md`](../hub/README.md) lists what it changes.
 
 ## Troubleshooting
 
