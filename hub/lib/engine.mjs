@@ -7,10 +7,13 @@
 // Refuse / hold timeout: cancel the seller invoice (buyer refunded) and the rider invoice (seller refunded).
 // Fallback "after" mode: no rider hold; after the settle node2 pays a normal invoice from node3.
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import { FiberRpc, toHex, splitOutpoint } from "./fiber.mjs";
 import { CkbRpc } from "./ckb.mjs";
 import { CATALOG, findItem } from "./catalog.mjs";
 import { short } from "./log.mjs";
+import { rebalance } from "./rebalance.mjs";
 
 export class HttpError extends Error {
   constructor(status, message, extra = {}) { super(message); this.status = status; this.extra = extra; }
@@ -59,6 +62,10 @@ export class Engine {
     this.locks = new Map();
     this.timers = {};
     this.stopped = false;
+    this.rebalancing = false;
+    this.rebalanceBackoffUntil = 0;
+    this.lastRebalance = null;
+    this.lastReset = null;
   }
 
   // ---------- lifecycle ----------
@@ -88,6 +95,8 @@ export class Engine {
     this.loop("poll", this.cfg.pollMs, () => this.pollOrders());
     this.loop("balances", this.cfg.balanceMs, () => this.refreshBalances(false));
     this.loop("peers", this.cfg.peersMs, () => this.ensurePeers());
+    if (this.cfg.catalogReset) this.loop("catalog", 5000, () => this.maintainCatalog());
+    if (this.cfg.rebalance) this.loop("rebalance", this.cfg.rebalanceMs, () => this.autoRebalance());
   }
 
   loop(name, ms, fn) {
@@ -177,6 +186,26 @@ export class Engine {
   // ---------- read API ----------
 
   catalog() { return CATALOG; }
+
+  /** Liveness for a watchdog: ok only when the hub is ready, all three nodes answer and both channels are ready. */
+  healthReport() {
+    const channel = (from, to) => this.channels.some((c) => c.from === from && c.to === to);
+    const channels = { buyerSeller: channel("buyer", "seller"), sellerRider: channel("seller", "rider") };
+    const nodes = { ...this.health };
+    return {
+      ok: this.ready && Object.values(nodes).every((v) => v === "up") && channels.buyerSeller && channels.sellerRider,
+      ready: this.ready,
+      nodes,
+      channels,
+      channelCkb: Object.fromEntries(ROLES.map((r) => [r, this.balances[r].channelCkb])),
+      activeOrders: this.store.orders.filter((o) => ACTIVE.has(o.state)).length,
+      orders: this.store.orders.length,
+      startedAt: this.startedAt,
+      uptimeSec: Math.round((Date.now() - Date.parse(this.startedAt)) / 1000),
+      lastRebalance: this.lastRebalance,
+      lastCatalogReset: this.lastReset,
+    };
+  }
 
   get(id) {
     const o = this.store.orders.find((x) => x.id === id);
@@ -279,6 +308,10 @@ export class Engine {
     const paymentHash = normHex32(body?.paymentHash);
     if (!paymentHash) throw new HttpError(400, "paymentHash must be 32 bytes hex: sha256 of the buyer's secret");
     if (this.store.orders.some((o) => o.paymentHash === paymentHash)) throw new HttpError(409, "an order with this paymentHash already exists; make a new secret");
+    if (this.cfg.oneOrderPerItem) {
+      const last = this.store.orders.findLast((o) => o.itemId === item.id);
+      if (last && (ACTIVE.has(last.state) || last.state === "delivered")) throw new HttpError(409, last.state === "delivered" ? `${item.title} is already sold` : `${item.title} is already claimed`);
+    }
     const active = this.store.orders.filter((o) => ACTIVE.has(o.state)).length;
     if (active >= this.cfg.maxActiveOrders) throw new HttpError(429, `too many open orders (${active}); deliver or refuse some first`);
     const buyer = cleanName(body?.buyer, "buyer");
@@ -509,6 +542,66 @@ export class Engine {
     if (s.pay?.status === "Success") throw new HttpError(409, "the buyer payment succeeded; cannot refund", { order: clone(o) });
     o.fiber.refundedAt = wasLocked ? nowIso() : null;
     this.setState(o, finalState, note);
+  }
+
+  // ---------- upkeep of a public demo ----------
+
+  /** A delivered order whose rider fee is still being retried (after mode). */
+  feePending(o) {
+    return o.state === "delivered" && o.fiber.riderFeeMode === "after" && o.fiber.riderFeeStatus !== "Success" && (o.fiber.riderFeeAttempts ?? 0) < 5;
+  }
+
+  /** Starts the stall over once every item is sold (or the order list got long) and nothing is open. */
+  async maintainCatalog() {
+    const orders = this.store.orders;
+    if (!this.ready || !orders.length || orders.some((o) => ACTIVE.has(o.state) || this.feePending(o))) return;
+    const soldOut = CATALOG.every((it) => orders.findLast((o) => o.itemId === it.id)?.state === "delivered");
+    const newest = Math.max(...orders.map((o) => Date.parse(o.updatedAt) || 0));
+    if (soldOut && Date.now() - newest >= this.cfg.catalogResetDelaySec * 1000) this.resetCatalog("every item is sold");
+    else if (orders.length > this.cfg.maxStoredOrders) this.resetCatalog(`more than ${this.cfg.maxStoredOrders} stored orders`);
+  }
+
+  /** Archives all orders next to the store (data/archive/) and empties the order list; order ids keep counting. */
+  resetCatalog(reason) {
+    const orders = this.store.data.orders;
+    const dir = path.join(path.dirname(this.cfg.dataFile), "archive");
+    const file = path.join(dir, `orders-${nowIso().replace(/[:.]/g, "-")}.json`);
+    try {
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(file, JSON.stringify({ reason, at: nowIso(), orders }, null, 1));
+    } catch (e) {
+      this.log.error("catalog reset skipped: archive not written", { error: e.message });
+      return;
+    }
+    this.store.data.orders = [];
+    this.store.save();
+    this.lastReset = { at: nowIso(), reason, archived: orders.length };
+    this.log.info("catalog reset", { reason, archived: orders.length, file: path.basename(file) });
+    this.bus.publish("catalog.reset", null, this.lastReset);
+  }
+
+  /** Moves liquidity back when the buyer's channel (or the seller's balance on the rider channel) runs low. */
+  async autoRebalance() {
+    if (!this.ready || this.rebalancing || Date.now() < this.rebalanceBackoffUntil) return;
+    const buyerCkb = this.balances.buyer.channelCkb;
+    const riderLeg = this.channels.find((c) => c.from === "seller" && c.to === "rider");
+    let to = null;
+    if (buyerCkb !== null && buyerCkb < this.cfg.rebalanceBuyerLowCkb) to = "buyer";
+    else if (riderLeg && riderLeg.balances.seller < this.cfg.rebalanceRiderLowCkb) to = "seller";
+    if (!to) return;
+    this.rebalancing = true;
+    try {
+      const r = await rebalance(this.node, { to, share: 0.5, currency: this.cfg.currency });
+      this.lastRebalance = { at: nowIso(), ...r };
+      if (r.status === "Success") this.log.info("rebalanced", { from: r.from, to: r.to, ckb: r.ckb });
+      else { this.rebalanceBackoffUntil = Date.now() + 5 * 60_000; this.log.warn("rebalance did not move CKB; retry in 5 min", { from: r.from, to: r.to, status: r.status, error: r.error }); }
+    } catch (e) {
+      this.rebalanceBackoffUntil = Date.now() + 5 * 60_000;
+      this.lastRebalance = { at: nowIso(), to, status: "error", error: e.message };
+      this.log.warn("rebalance failed; retry in 5 min", { to, error: e.message });
+    } finally {
+      this.rebalancing = false;
+    }
   }
 
   // ---------- background poller ----------

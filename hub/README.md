@@ -60,29 +60,32 @@ Every delivered order moves CKB buyer → seller → rider, about 262 CKB per re
 | `RATE_CKB_PER_PHP` | `0.1` | demo rate (₱350 → 35 CKB) |
 | `RIDER_FEE_PHP` | `60` | delivery fee (6 CKB) |
 | `RIDER_FEE_MODE` | `hold` | `hold`: the fee is locked at ship time with the buyer's hash. `after`: the fee is paid as a normal invoice after the settle |
-| `INVOICE_EXPIRY_SEC` | `900` | time to pay a claim |
-| `HOLD_TIMEOUT_SEC` | `7200` | a locked or shipped order older than this is cancelled and marked `expired` (refunded) |
+| `INVOICE_EXPIRY_SEC` | `900` (`300` public) | time to pay a claim |
+| `HOLD_TIMEOUT_SEC` | `7200` (`600` public) | a locked or shipped order older than this is cancelled and marked `expired` (refunded) |
 | `SELLER_FINAL_EXPIRY_MS`, `RIDER_FINAL_EXPIRY_MS`, `RIDER_TLC_LIMIT_MS` | 24 h, 4 h, 8 h | TLC expiries. The rider TLC is capped with `tlc_expiry_limit` so that it always expires before the buyer's TLC into the seller. The hub checks hold timeout + rider cap < seller delta at startup |
 | `POLL_MS`, `BALANCE_MS`, `ONCHAIN_MS`, `PEERS_MS` | 1000, 4000, 30000, 30000 | loop intervals |
-| `MAX_ACTIVE_ORDERS` | `25` | guard for a public demo |
+| `MAX_ACTIVE_ORDERS` | `25` (`5` public) | open orders (claimed, locked, shipped) at the same time; more get 429 |
 | `HUB_LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error` |
+| `HUB_PUBLIC` | `0` | `1`: public demo mode, see below |
 
 ## API
 
-All responses are JSON, and CORS is open. Errors come back as `{error}` with these status codes:
+All responses are JSON, and CORS is open (in [public mode](#public-demo-mode) only listed origins). Errors come back as `{error}` with these status codes:
 
 | Status | Meaning |
 |---|---|
 | 400 | bad input or wrong secret |
+| 403 | public mode: the request comes from a browser origin that is not allowed |
 | 404 | unknown order |
 | 409 | wrong state |
-| 429 | too many open orders |
+| 429 | too many open orders, or (public mode) too many requests from one IP; `Retry-After` says when |
 | 502 | a node refused |
 | 503 | a node is unreachable |
 | 504 | a Fiber state did not arrive in time; the poller keeps watching |
 
 | Method and path | Body | Result |
 |---|---|---|
+| `GET /api/health` | | `{ok, ready, nodes, channels, channelCkb, activeOrders, orders, startedAt, uptimeSec, lastRebalance, lastCatalogReset}`. 200 when `ok` (hub ready, three nodes answer, both channels ready), else 503 with the same body: for a watchdog |
 | `GET /api/catalog` | | `[{id, title, pricePhp, image, seller}]` |
 | `GET /api/state` | | `{network, rate, riderFeePhp, riderFeeCkb, riderFeeMode, orders, nodes, channels, hub}` |
 | `GET /api/events` | | SSE. Each frame is `id: <seq>` plus `data: {type, at, orderId?, data}`. `Last-Event-ID` or `?since=<seq>` replays missed events |
@@ -101,6 +104,28 @@ All responses are JSON, and CORS is open. Errors come back as `{error}` with the
 - cancels holds older than `HOLD_TIMEOUT_SEC`
 - retries a failed after-mode rider fee
 - if the rider settled while the hub was down, settles the seller with the preimage the seller node learned.
+
+## Public demo mode
+
+`HUB_PUBLIC=1` is for a hub that strangers reach, for example through a tunnel. It only changes defaults: every variable below still overrides its default, and without `HUB_PUBLIC` nothing here is on.
+
+| Variable | Default (public) | Meaning |
+|---|---|---|
+| `CORS_ORIGINS` | `https://replaycourt.github.io` (`*` otherwise) | comma-separated browser origins that may call the API. Loopback origins always may. A request from any other origin gets 403 on `/api/*`, also a simple POST that needs no preflight |
+| `HUB_ORIGINS_FILE` | none | more allowed origins, one per line, re-read when the file changes. The supervisor of the live demo writes the current tunnel origin there |
+| `HUB_TRUST_PROXY` | `1` | take the client IP from `Cf-Connecting-Ip` (else the last `X-Forwarded-For`); only safe when the hub listens on loopback behind the tunnel |
+| `RATE_API_PER_MIN` | `30` | per IP, every `/api` call except health and events (health has its own 120/min); `0` = off |
+| `RATE_ORDERS_PER_10MIN` | `6` | per IP, `POST /api/orders` (also counts against the API limit) |
+| `RATE_STREAMS_PER_MIN`, `MAX_STREAMS_PER_IP` | `20`, `4` | new and open `/api/events` connections per IP |
+| `ONE_ORDER_PER_ITEM` | `1` | an item whose latest order is claimed, locked, shipped or delivered answers 409 (as the web app shows it) |
+| `CATALOG_RESET` | `1` | when the latest order of every item is delivered, nothing is open and `CATALOG_RESET_DELAY_SEC` (30) have passed, the orders move to `data/archive/orders-<time>.json` and the stall starts over. Also when there are more than `MAX_STORED_ORDERS` (150) and nothing is open. SSE event `catalog.reset`; the web app reloads its state on it |
+| `REBALANCE`, `REBALANCE_MS` | `1`, `60000` | every minute: if the buyer's channel balance is below `REBALANCE_BUYER_LOW_CKB` (1000), the seller pays half of its balance back to the demo wallet; if the seller's balance on the rider channel is below `REBALANCE_RIDER_LOW_CKB` (300), the rider pays half back. Same logic as `rebalance.mjs`. After a failure it waits 5 minutes |
+
+Also in public mode: a 500 answers `internal error` without the message, responses carry `X-Content-Type-Options: nosniff`, a malformed URL is a 400 or 404 and never a crash, and rate-limit lines in the log carry a short hash of the IP, not the address.
+
+What the hub never does: it never returns a node RPC URL, key, password or a secret that is not already public (an order's `preimage` appears only after the delivery, when the settle has revealed it), and it has no route that forwards a call to a node. The node RPC ports stay on 127.0.0.1; expose only the hub's port.
+
+`node --test test/public.test.mjs` checks all of this (the nodes must run; it moves no CKB).
 
 ## Logs
 

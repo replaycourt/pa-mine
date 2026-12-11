@@ -7,9 +7,15 @@ export const HUB_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url))
 const num = (v, d) => (v === undefined || v === "" ? d : Number(v));
 const str = (v, d) => (v === undefined || v === "" ? d : v);
 
+const csv = (v, d) => (v === undefined || v === "" ? d : v.split(",").map((x) => x.trim()).filter(Boolean));
+
 export function loadConfig(overrides = {}) {
   const e = process.env;
+  // HUB_PUBLIC=1: the hub is reachable from the internet (tunnel). It changes the defaults below for CORS, limits and
+  // upkeep; every variable still overrides its default.
+  const pub = str(e.HUB_PUBLIC, "0") === "1";
   const cfg = {
+    public: pub,
     host: str(e.HUB_HOST, "127.0.0.1"),
     port: num(e.HUB_PORT, 8790),
     dataFile: path.resolve(HUB_DIR, str(e.HUB_DATA, "data/store.json")),
@@ -28,8 +34,8 @@ export function loadConfig(overrides = {}) {
     // buyer's payment hash, so the one delivery secret releases both. "after": the seller pays the
     // rider a normal invoice after the settle (also the automatic fallback if locking fails).
     riderFeeMode: str(e.RIDER_FEE_MODE, "hold"),
-    invoiceExpirySec: num(e.INVOICE_EXPIRY_SEC, 900), // time to pay a claim
-    holdTimeoutSec: num(e.HOLD_TIMEOUT_SEC, 7200), // locked/shipped longer than this -> cancel -> expired
+    invoiceExpirySec: num(e.INVOICE_EXPIRY_SEC, pub ? 300 : 900), // time to pay a claim
+    holdTimeoutSec: num(e.HOLD_TIMEOUT_SEC, pub ? 600 : 7200), // locked/shipped longer than this -> cancel -> expired
     // TLC expiries (ms). The seller's incoming TLC must outlive the rider TLC it pays out:
     // incoming >= pay time + sellerFinalExpiryMs (the invoice's minimum; payers add random padding),
     // outgoing <= ship time + riderTlcLimitMs (send_payment tlc_expiry_limit; 4 h final + 4 h channel delta),
@@ -43,7 +49,25 @@ export function loadConfig(overrides = {}) {
     peersMs: num(e.PEERS_MS, 30000),
     rpcTimeoutMs: num(e.RPC_TIMEOUT_MS, 15000),
     stepTimeoutMs: num(e.STEP_TIMEOUT_MS, 20000), // waiting for a Fiber state inside one API call
-    maxActiveOrders: num(e.MAX_ACTIVE_ORDERS, 25),
+    maxActiveOrders: num(e.MAX_ACTIVE_ORDERS, pub ? 5 : 25),
+    // Public mode: browsers on other origins are refused unless listed (the page that the hub serves is same-origin).
+    // CORS_ORIGINS="*" keeps the open CORS of the lab setup. HUB_ORIGINS_FILE adds origins, one per line, re-read when
+    // the file changes (the supervisor writes the current tunnel origin there).
+    corsOrigins: csv(e.CORS_ORIGINS, pub ? ["https://replaycourt.github.io"] : ["*"]),
+    originsFile: str(e.HUB_ORIGINS_FILE, ""),
+    trustProxy: str(e.HUB_TRUST_PROXY, pub ? "1" : "0") === "1", // client IP from Cf-Connecting-Ip / X-Forwarded-For
+    rateApiPerMin: num(e.RATE_API_PER_MIN, pub ? 30 : 0), // per IP, every /api call except health and events; 0 = off
+    rateOrdersPer10Min: num(e.RATE_ORDERS_PER_10MIN, pub ? 6 : 0), // per IP, POST /api/orders; 0 = off
+    rateStreamsPerMin: num(e.RATE_STREAMS_PER_MIN, pub ? 20 : 0), // per IP, new /api/events connections; 0 = off
+    maxStreamsPerIp: num(e.MAX_STREAMS_PER_IP, pub ? 4 : 0), // per IP, open /api/events connections; 0 = off
+    oneOrderPerItem: str(e.ONE_ORDER_PER_ITEM, pub ? "1" : "0") === "1", // 409 for an item that is claimed or sold
+    catalogReset: str(e.CATALOG_RESET, pub ? "1" : "0") === "1", // archive the orders once every item is sold
+    catalogResetDelaySec: num(e.CATALOG_RESET_DELAY_SEC, 30), // how long the sold-out stall stays visible
+    maxStoredOrders: num(e.MAX_STORED_ORDERS, 150), // with catalogReset: archive the orders when there are more (none open)
+    rebalance: str(e.REBALANCE, pub ? "1" : "0") === "1", // move liquidity back when a channel runs low
+    rebalanceMs: num(e.REBALANCE_MS, 60000),
+    rebalanceBuyerLowCkb: num(e.REBALANCE_BUYER_LOW_CKB, 1000), // buyer channel balance below this: the seller pays it back
+    rebalanceRiderLowCkb: num(e.REBALANCE_RIDER_LOW_CKB, 300), // seller balance on the rider channel below this: the rider pays it back
     logLevel: str(e.HUB_LOG_LEVEL, "info"),
     ...overrides,
   };

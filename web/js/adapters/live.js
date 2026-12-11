@@ -73,11 +73,13 @@ export class LiveAdapter {
       try { ev = JSON.parse(msg.data); } catch { return; }
       if (!ev || !ev.type) return;
       if (!ev.at) ev.at = new Date().toISOString();
+      // The hub archived the orders (every item sold): load the empty stall again.
+      if (ev.type === 'catalog.reset') { this.start(); return; }
       this.emit('event', ev);
     };
     es.onmessage = handle;
     // Hubs may also send named SSE events ("event: order.locked").
-    for (const t of ['order.claimed', 'order.locked', 'order.shipped', 'order.delivered', 'order.refused', 'order.expired', 'payment.update', 'node.balance']) {
+    for (const t of ['catalog.reset', 'order.claimed', 'order.locked', 'order.shipped', 'order.delivered', 'order.refused', 'order.expired', 'payment.update', 'node.balance']) {
       es.addEventListener(t, handle);
     }
     this.status();
