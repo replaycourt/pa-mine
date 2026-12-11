@@ -261,9 +261,14 @@ export function mountRider(root, app) {
       const calc = busy ? vRow('busy', 'SHA-256 computed here', `${engine} · computing…`)
         : r && r.hash ? vRow(ok ? 'ok' : 'bad', 'SHA-256 computed here', `${engine} · ${fmtMs(r.ms)}`, hashChip(r.hash))
           : vRow('bad', 'SHA-256 computed here', 'Not a delivery code, nothing to hash');
+      // Reading 32 bytes proves nothing by itself: only a matching hash shows that they are the
+      // buyer's secret. So a code that does not match gets a neutral row, not a green tick.
+      const read = !readOk ? vRow(busy ? 'busy' : 'bad', 'Secret read from the QR', 'No secret in this code')
+        : ok ? vRow('ok', 'Secret read from the QR', '32 bytes from the buyer\'s phone', hashChip(r.preimage))
+          : vRow('wait', 'Code read from the QR', '32 bytes read from the code', hashChip(r.preimage));
       body = `${head}
         <div class="card vlist">
-          ${vRow(readOk ? 'ok' : busy ? 'busy' : 'bad', 'Secret read from the QR', readOk ? '32 bytes from the buyer\'s phone' : 'No secret in this code', readOk ? hashChip(r.preimage) : '')}
+          ${read}
           ${calc}
           ${vRow(busy ? 'wait' : ok ? 'ok' : 'wait', ok ? 'Same as your parcel list' : 'Your parcel list expects', `payment_hash for #${esc(shortId(o.id))}`, hashChip(o.paymentHash))}
         </div>
