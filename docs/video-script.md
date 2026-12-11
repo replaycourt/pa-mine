@@ -19,7 +19,7 @@ Most of the video is a screen recording of the web app playing the **real record
 - The payments ran over the buyer → seller channel funded in [`0x680fe183…b043`](https://testnet.explorer.nervos.org/transaction/0x680fe183149bd67f7ab3dc927c0547178b3fc0dbca21d83007b1ed7948cbb043) (funding cell 3,100 CKB: 3,000 from the buyer's node plus the 100 CKB the seller's node adds when it accepts the channel).
 - Totals of the run, shown by the replay's finale: 3 delivered, seller paid ₱2,620; 1 refused, its ₱650 hold cancelled, nothing taken; rider fees ₱180.
 
-**The live order (scene 8).** The hosted site can only replay, so one scene shows **Live** mode: the same app, served by the hub, against the three running fnn v0.10.1 nodes of our lab on CKB testnet (buyer's demo wallet, seller, rider). It was recorded in real time on 11 Dec 2026, 13:29 UTC, before the jury-review fixes, so its buyer phone still shows the earlier header “Pa-Mine wallet · demo”; the order it shows was delivered, so no refusal wording appears in it.
+**The live order (scene 8).** The replay is a recording, so one scene shows **Live** mode (the hosted site now offers it too, at `?mode=live`): the same app, served by the hub, against the three running fnn v0.10.1 nodes of our lab on CKB testnet (buyer's demo wallet, seller, rider). It was recorded in real time on 11 Dec 2026, 13:29 UTC, before the jury-review fixes, so its buyer phone still shows the earlier header “Pa-Mine wallet · demo”; the order it shows was delivered, so no refusal wording appears in it.
 
 | Order | Buyer | Item | Price | Ends | payment_hash |
 |---|---|---|---|---|---|
