@@ -86,25 +86,34 @@ function showRole(r) {
     u.searchParams.set('role', r);
     history.replaceState(null, '', u);
   }
+  if (controls) renderHint();
   window.dispatchEvent(new Event('resize'));
 }
 
 const shown = (role) => (single ? activeRole === role : true);
 
-// Studio: scale the fixed-size phone row to fit the window.
+// Studio: scale the fixed-size phones to fit the window, in one row or, when that lets them be at
+// least as large (portrait tablets), in a 2x2 grid that fills the height.
 function fit() {
   if (single) return;
   const phones = $('.phones', stage);
-  phones.style.transform = 'none';
-  const w = phones.scrollWidth;
-  const h = phones.scrollHeight;
   const availW = stage.clientWidth - 24;
-  const availH = stage.clientHeight - 8;
-  let s = Math.min(1.25, availW / w, availH / h);
+  const availH = stage.clientHeight - 16; // 12 px padding on top, a little air below
+  const scaleFor = (grid) => {
+    phones.classList.toggle('grid2', grid);
+    phones.style.transform = 'none';
+    return Math.min(1.25, availW / phones.scrollWidth, availH / phones.scrollHeight);
+  };
+  const row = scaleFor(false);
+  const grid = scaleFor(true);
+  let s = grid >= row ? grid : scaleFor(false);
   // Just above 1: keep the phones at their native size, so text stays pixel-sharp.
   if (s > 1 && s < 1.08) s = 1;
   phones.style.transform = `scale(${s})`;
   phones.style.setProperty('--s', s);
+  // Shrink the layout box to the scaled size, so the stage has no hidden overflow that focus or
+  // scrollIntoView could scroll.
+  phones.style.margin = `0 ${((s - 1) * phones.offsetWidth) / 2}px ${(s - 1) * phones.offsetHeight}px`;
 }
 window.addEventListener('resize', fit);
 

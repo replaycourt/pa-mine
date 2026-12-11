@@ -57,6 +57,8 @@ code, .mono { font-family: var(--mono); font-size: 11.5px; }
 body.layout-studio { display: grid; grid-template-rows: 63px minmax(0, 1fr) 66px; grid-template-columns: minmax(0, 1fr); }
 .stage { position: relative; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; padding-top: 12px; }
 .phones { display: flex; gap: 16px; transform-origin: top center; flex: none; }
+/* Portrait tablets: two rows of two phones (main.js picks it when the phones get more room). */
+.phones.grid2 { flex-wrap: wrap; width: 688px; row-gap: 14px; }
 
 /* ---------- top bar ---------- */
 .topbar {
@@ -715,8 +717,33 @@ body.layout-single { display: grid; grid-template-rows: auto minmax(0, 1fr) auto
 @media (max-width: 1320px) {
   .tagline { display: none; }
 }
+/* Narrower desktops: the hint drops "on the rider phone" (the bubble on that phone says where). */
+@media (max-width: 1360px) {
+  .cue-hint em, .hint-where { display: none; }
+}
 @media (max-width: 1180px) {
   .rate { display: none; }
+}
+
+/* Tablets (760 to 1180 px): two rows in the top bar. The first has the brand, the mode badge, the
+   event log button (one-phone layout) and help; the second the hint (or the tagline) and the replay
+   controls. */
+@media (min-width: 760px) and (max-width: 1180px) {
+  body.layout-studio { grid-template-rows: 104px minmax(0, 1fr) 66px; }
+  .topbar, .layout-single .topbar { flex-wrap: wrap; align-content: center; column-gap: 12px; row-gap: 8px; padding: 8px 20px 10px; }
+  .topbar::after { content: ""; order: 4; flex-basis: 100%; height: 0; }
+  .ctrl { display: contents; }
+  .brand { order: 0; }
+  .mode-pill { order: 1; min-width: 0; flex: 0 1 auto; }
+  .ib.log { order: 3; margin-left: auto; }
+  .ib.help { order: 3; }
+  .layout-studio .ib.help { margin-left: auto; }
+  .topbar .tagline { display: flex; align-items: center; order: 5; flex: 1 1 0; min-width: 0; height: 34px; margin: 0; padding: 0; border: 0; }
+  .topbar .cue-hint { order: 5; flex: 1 1 0; height: 34px; }
+  .topbar .hint-where { display: inline; }
+  .topbar.hinting .tagline { display: none; }
+  .transport { order: 6; }
+  .auto { order: 7; }
 }
 
 /* ---------- reduced motion ---------- */
