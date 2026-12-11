@@ -11,6 +11,8 @@ const BUYERS = {
   paolo: { name: 'Paolo', place: 'Cubao' },
 };
 export const BUYER = { handle: 'mika', ...BUYERS.mika };
+// The demo buyers all pay from one demo wallet (node1); the buyer phone says so.
+export const DEMO_BUYER_NAMES = Object.values(BUYERS).map((b) => b.name);
 export function buyerInfo(handle) {
   const h = String(handle || 'mika').toLowerCase();
   if (BUYERS[h]) return { handle: h, ...BUYERS[h] };

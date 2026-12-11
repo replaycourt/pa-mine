@@ -73,8 +73,9 @@ export function createStore() {
       if (!o || !o.id) continue;
       state.orders.set(o.id, { timeline: [], fiber: {}, ...o });
     }
-    for (const r of ROLES) if (snap.nodes && snap.nodes[r]) state.balances[r] = { ...state.balances[r], ...snap.nodes[r] };
     const latest = list().sort((a, b) => String(a.updatedAt).localeCompare(String(b.updatedAt))).pop();
+    // `at`: the balances already include every order settled up to the snapshot.
+    for (const r of ROLES) if (snap.nodes && snap.nodes[r]) state.balances[r] = { ...state.balances[r], ...snap.nodes[r], at: latest ? latest.updatedAt : undefined };
     state.lastOrderId = latest ? latest.id : null;
   }
 
@@ -143,10 +144,11 @@ export function createStore() {
     }
 
     if (ev.type === 'node.balance') {
+      // `at` tells the views which settled orders the new numbers already include.
       if (data.role && ROLES.includes(data.role)) {
-        state.balances[data.role] = { ...state.balances[data.role], ...data };
+        state.balances[data.role] = { ...state.balances[data.role], ...data, at: ev.at };
       } else {
-        for (const r of ROLES) if (data[r]) state.balances[r] = { ...state.balances[r], ...data[r] };
+        for (const r of ROLES) if (data[r]) state.balances[r] = { ...state.balances[r], ...data[r], at: ev.at };
       }
       return out;
     }

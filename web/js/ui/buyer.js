@@ -1,8 +1,9 @@
 // Buyer phone: a wallet with the locked amount, the active order, the delivery QR and receipts.
-// It follows the order that is in focus, and shows that order's buyer.
+// It follows the order that is in focus, and shows that order's buyer. All demo buyers pay from one
+// demo wallet (node1), so the balance is shared and labelled as such.
 
 import { itemArt, icon, initials, bottomNav, shortTitle } from './art.js';
-import { itemById, BUYER, SELLER, buyerInfo, riderName } from '../catalog.js';
+import { itemById, BUYER, SELLER, DEMO_BUYER_NAMES, buyerInfo, riderName } from '../catalog.js';
 import { qrSVG } from '../core/qr.js';
 import { deliveryCode, newPreimage } from '../core/crypto.js';
 import { php, ckb, esc, short, shortId, hhmmss, $ } from '../core/util.js';
@@ -17,6 +18,8 @@ function progress(state) {
     <div class="prog-lbl" aria-hidden="true">${STEPS.map((l, i) => `<span class="${i < n ? 'on' : ''}">${l}</span>`).join('')}</div>`;
 }
 
+const listNames = (names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0] || '');
+
 const at = (o, state) => {
   const t = (o.timeline || []).filter((x) => x.state === state).pop();
   return t ? hhmmss(t.at) : o.state === state && o.updatedAt ? hhmmss(o.updatedAt) : '';
@@ -28,7 +31,7 @@ export function mountBuyer(root, app) {
       <div class="app-top">
         <header class="w-head">
           <div class="wh-row"><span class="av b-av" aria-hidden="true">${esc(initials(BUYER.name))}</span>
-            <div class="who"><b class="b-hi">Hi, ${esc(BUYER.name)}</b><span>Pa-Mine wallet · demo</span></div>
+            <div class="who"><b class="b-hi">Hi, ${esc(BUYER.name)}</b><span>Shared demo wallet · node1</span></div>
             <span class="wh-ic" aria-hidden="true">${icon('bell')}</span></div>
           <div class="wh-bal">
             <span class="lbl">Available balance ${icon('eye')}</span>
@@ -64,10 +67,15 @@ export function mountBuyer(root, app) {
     const b = s.balances.buyer;
     // All personas share the demo wallet (node1), and Fiber reports its channel balance including
     // every payment that is still held, so the spendable part is the balance minus everything
-    // locked in open orders.
+    // locked in open orders of all demo buyers. The sub line says that the wallet is shared.
     const chan = b && b.channelCkb != null ? +b.channelCkb : null;
-    tweenMoney($('.w-bal', scr), chan != null ? Math.max(0, chan / s.rate - app.store.lockedPhp()) : null, { animate, hold: 1600 / app.speed() });
-    $('.w-ckb', scr).innerHTML = `${chan != null ? `${esc(ckb(chan, 2))} in your Fiber channel` : 'testnet CKB'}<span class="rate-m"> · 1 CKB = ₱${esc(+(1 / s.rate).toFixed(2))} (demo rate)</span>`;
+    // A delivery settles a moment before the node reports its new balance: until then, count the
+    // settled price as spent, so the balance does not jump up and back down.
+    const since = b && b.at ? Date.parse(b.at) : Infinity;
+    const settling = app.store.list().filter((o) => o.state === 'delivered' && Date.parse(o.updatedAt) > since).reduce((n, o) => n + (+o.pricePhp || 0), 0);
+    tweenMoney($('.w-bal', scr), chan != null ? Math.max(0, chan / s.rate - app.store.lockedPhp() - settling) : null, { animate, hold: 1600 / app.speed() });
+    $('.w-ckb', scr).innerHTML = `Shared by ${esc(listNames(DEMO_BUYER_NAMES))}${chan != null ? ` · ${esc(ckb(chan, 2))}` : ''}<span class="rate-m"> · 1 CKB = ₱${esc(+(1 / s.rate).toFixed(2))} (demo rate)</span>`;
+    $('.w-ckb', scr).title = chan != null ? `${ckb(chan, 2)} in the demo wallet's Fiber channels (node1), including money locked in open orders` : '';
   }
 
   function txRow(ic, title, sub, amt, chip, cls = '') {
@@ -129,23 +137,27 @@ export function mountBuyer(root, app) {
         <div class="w-sec"><b>Recent</b><span class="muted">${id}</span></div>
         <div class="txl">
           ${txRow('store', esc(seller), `Paid at delivery${t ? ` · ${t}` : ''}`, `<b>−${price}</b>`, `<span class="chip paid">${icon('check')}Paid</span>`)}
-          ${txRow('lock', `Locked for ${id}`, `Hold released${at(o, 'locked') ? ` · ${at(o, 'locked')}` : ''}`, `<b class="dim">${price}</b>`, '<span class="chip neutral">Released</span>')}
+          ${txRow('lock', `Locked for ${id}`, `Hold released${t ? ` · ${t}` : ''}`, `<b class="dim">${price}</b>`, '<span class="chip neutral">Released</span>')}
         </div>`;
     }
+    // A refusal or a timeout cancels the hold: no money moved, so nothing is "refunded" either.
     const expired = o.state === 'expired';
-    const why = expired
-      ? (o.fiber && o.fiber.lockedAt ? 'The hold timed out' : 'The claim was never paid')
-      : 'You refused the parcel at the door';
     const t = at(o, o.state);
-    return `<div class="banner back">${icon('undo')}<div><b>${price} back in your wallet</b><span>${why}, so the hold was cancelled. Refunded at once, no fees, no chasing.</span></div></div>
+    const when = t ? ` at ${t}` : '';
+    const neverPaid = expired && !(o.fiber && o.fiber.lockedAt);
+    const head = neverPaid ? 'Claim expired. Nothing was paid.' : 'Hold cancelled. Nothing was taken.';
+    const why = neverPaid
+      ? `The claim was never paid, so its invoice expired${when}.`
+      : `${expired ? 'The hold timed out' : 'You refused the parcel at the door'}, so the hold was cancelled${when}. Your ${price} never left your wallet.`;
+    return `<div class="banner back">${icon('undo')}<div><b>${head}</b><span>${why}</span></div></div>
       <div class="w-sec"><b>Recent</b><span class="muted">${id}</span></div>
       <div class="txl">
-        ${txRow('undo', `Refund from ${esc(sellerShort)}`, `Hold cancelled${t ? ` · ${t}` : ''}`, `<b class="pos">+${price}</b>`, `<span class="chip back">${expired ? 'Expired' : 'Refunded'}</span>`, 'in')}
-        ${txRow('lock', `Locked for ${id}`, `${esc(title)}`, `<b class="dim">${price}</b>`, '<span class="chip neutral">Cancelled</span>')}
+        ${txRow('lock', `${neverPaid ? 'Claim' : 'Hold'} for ${id}`, esc(title), `<b class="dim">${price}</b>`, `<span class="chip back">${expired ? 'Expired' : 'Cancelled'}</span>`, 'in')}
+        ${txRow('store', esc(seller), 'Nothing paid, no fees', '<b class="dim">₱0</b>', '<span class="chip neutral">Not paid</span>')}
       </div>`;
   }
 
-  const LABEL = { claimed: ['Claimed', 'neutral'], locked: ['Locked', 'locked'], shipped: ['With rider', 'ride'], delivered: ['Received', 'paid'], refused: ['Refunded', 'back'], expired: ['Expired', 'back'] };
+  const LABEL = { claimed: ['Claimed', 'neutral'], locked: ['Locked', 'locked'], shipped: ['With rider', 'ride'], delivered: ['Received', 'paid'], refused: ['Cancelled', 'back'], expired: ['Expired', 'back'] };
   function history(f) {
     const who = f ? f.buyer : null;
     const rest = app.store.list().filter((o) => (!f || o.id !== f.id) && (!who || o.buyer === who)).reverse();
