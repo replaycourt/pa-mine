@@ -7,6 +7,9 @@ import { sha256Hex, parseDeliveryCode, deliveryCode, newPreimage, strip0x, hasWe
 import { php, esc, short, shortId, hhmmss, $, reducedMotion, toast } from '../core/util.js';
 import { tweenMoney, flash } from './motion.js';
 
+// Browser timers round to about 0.1 ms, so a faster hash shows as "< 0.1 ms" instead of "0.00 ms".
+const fmtMs = (ms) => (ms < 0.1 ? '< 0.1 ms' : `${ms.toFixed(2)} ms`);
+
 const TRIP_MS = 4800;
 const RECEIPT_MS = 3200;
 
@@ -76,7 +79,9 @@ export function mountRider(root, app) {
     const svg = $('.map-svg', scr);
     if (!svg || !route.getTotalLength) return;
     const L = route.getTotalLength();
-    const p = route.getPointAtLength(L * Math.max(0, Math.min(1, frac)));
+    // A zero-length trip (reduced motion) gives NaN; treat anything non-finite as arrived.
+    const f = Number.isFinite(frac) ? Math.max(0, Math.min(1, frac)) : 1;
+    const p = route.getPointAtLength(L * f);
     const box = svg.getBoundingClientRect();
     const mapBox = $('.map', scr).getBoundingClientRect();
     if (!box.width) return;
@@ -110,7 +115,7 @@ export function mountRider(root, app) {
     mapRider.classList.toggle('has-coin', true);
     $('.map-to', scr).textContent = buyerInfo(a.o.buyer).name;
     const t = a.t;
-    const frac = t ? Math.min(1, (performance.now() - t.start) / t.dur) : 1;
+    const frac = t && t.dur > 0 ? Math.min(1, (performance.now() - t.start) / t.dur) : 1;
     placeRider(frac);
     eta.textContent = frac >= 1 ? 'Arrived at the door' : `Arriving · ${Math.ceil(((1 - frac) * (t ? t.dur : 0)) / 1000)} s (mock)`;
     if (frac < 1) raf = requestAnimationFrame(tick);
@@ -237,7 +242,7 @@ export function mountRider(root, app) {
           <dl>
             <div><dt>Parcel</dt><dd>#${esc(shortId(o.id))} · to ${esc(who.name)}</dd></div>
             <div><dt>Released to seller</dt><dd>${php(o.pricePhp)}</dd></div>
-            <div><dt>Secret check</dt><dd>Match · offline${c ? ` · ${c.ms.toFixed(2)} ms` : ''}</dd></div>
+            <div><dt>Secret check</dt><dd>Match · offline${c ? ` · ${fmtMs(c.ms)}` : ''}</dd></div>
             ${when ? `<div><dt>Date</dt><dd>${esc(when)} UTC</dd></div>` : ''}
             <div><dt>Ref. no.</dt><dd class="mono" title="${esc(o.paymentHash || '')}">${esc(short(o.paymentHash, 8, 6))}</dd></div>
           </dl>
@@ -254,7 +259,7 @@ export function mountRider(root, app) {
           ? `<div class="m-ok ok">${icon('checkCircle')}<div><b>Code matches</b><span>This is the buyer's real secret. Checked on this phone, no network.</span></div></div>`
           : `<div class="m-ok bad">${icon('xCircle')}<div><b>No match</b><span>${esc(r && r.reason ? r.reason : 'Fake or wrong code. Do not hand over.')}</span></div></div>`;
       const calc = busy ? vRow('busy', 'SHA-256 computed here', `${engine} · computing…`)
-        : r && r.hash ? vRow(ok ? 'ok' : 'bad', 'SHA-256 computed here', `${engine} · ${r.ms.toFixed(2)} ms`, hashChip(r.hash))
+        : r && r.hash ? vRow(ok ? 'ok' : 'bad', 'SHA-256 computed here', `${engine} · ${fmtMs(r.ms)}`, hashChip(r.hash))
           : vRow('bad', 'SHA-256 computed here', 'Not a delivery code, nothing to hash');
       body = `${head}
         <div class="card vlist">
