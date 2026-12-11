@@ -204,3 +204,47 @@ test("public mode defaults", () => {
     assert.ok(!d.catalogReset && !d.rebalance && !d.oneOrderPerItem && d.rateApiPerMin === 0);
   } finally { if (keep === undefined) delete process.env.HUB_PUBLIC; else process.env.HUB_PUBLIC = keep; }
 });
+
+function fakeNodes(sellerLocalCkb, calls) {
+  const info = { buyer: { pubkey: "02" + "b".repeat(64) }, seller: { pubkey: "03" + "5".repeat(64) }, rider: { pubkey: "02" + "7".repeat(64) } };
+  const node = (role) => ({
+    call: async (method, params) => {
+      calls.push({ role, method, params });
+      if (method === "node_info") return info[role];
+      if (method === "list_channels") return { channels: [{ state: { state_name: "ChannelReady" }, local_balance: "0x" + BigInt(sellerLocalCkb * 1e8).toString(16) }] };
+      if (method === "new_invoice") return { invoice_address: "fibt1fake" };
+      if (method === "send_payment") return { status: "Success", payment_hash: "0x" + "ab".repeat(32) };
+      throw new Error(`unexpected ${method}`);
+    },
+  });
+  return { buyer: node("buyer"), seller: node("seller"), rider: node("rider") };
+}
+
+test("rebalance: the seller pays half of its balance back when the buyer channel is low, and only then", async () => {
+  const { engine, done } = engineWith({ rebalance: true });
+  try {
+    const calls = [];
+    engine.node = fakeNodes(800, calls);
+    engine.channels = [{ from: "buyer", to: "seller", balances: { seller: 800, buyer: 1500 } }, { from: "seller", to: "rider", balances: { seller: 900, rider: 0 } }];
+    await engine.autoRebalance();
+    assert.equal(calls.length, 0, "buyer has 1500 CKB: nothing to do");
+    engine.channels[0].balances = { seller: 800, buyer: 500 };
+    await engine.autoRebalance();
+    const inv = calls.find((c) => c.method === "new_invoice");
+    assert.equal(inv.role, "buyer");
+    assert.equal(BigInt(inv.params.amount), 400n * 100_000_000n);
+    assert.equal(calls.find((c) => c.method === "send_payment").role, "seller");
+    assert.equal(engine.lastRebalance.status, "Success");
+  } finally { done(); }
+});
+
+test("rebalance: nothing to move (seller has no balance) does nothing", async () => {
+  const { engine, done } = engineWith({ rebalance: true });
+  try {
+    const calls = [];
+    engine.node = fakeNodes(0, calls);
+    engine.channels = [{ from: "buyer", to: "seller", balances: { seller: 0, buyer: 100 } }];
+    await engine.autoRebalance();
+    assert.equal(calls.length, 0);
+  } finally { done(); }
+});

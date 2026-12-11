@@ -583,18 +583,24 @@ export class Engine {
   /** Moves liquidity back when the buyer's channel (or the seller's balance on the rider channel) runs low. */
   async autoRebalance() {
     if (!this.ready || this.rebalancing || Date.now() < this.rebalanceBackoffUntil) return;
-    const buyerCkb = this.balances.buyer.channelCkb;
+    // Channel balances as the seller sees them: balances.seller is its own, balances.<peer> the peer's.
+    const buyerLeg = this.channels.find((c) => c.from === "buyer" && c.to === "seller");
     const riderLeg = this.channels.find((c) => c.from === "seller" && c.to === "rider");
     let to = null;
-    if (buyerCkb !== null && buyerCkb < this.cfg.rebalanceBuyerLowCkb) to = "buyer";
-    else if (riderLeg && riderLeg.balances.seller < this.cfg.rebalanceRiderLowCkb) to = "seller";
+    if (buyerLeg && buyerLeg.balances.buyer < this.cfg.rebalanceBuyerLowCkb && buyerLeg.balances.seller >= 2) to = "buyer";
+    else if (riderLeg && riderLeg.balances.seller < this.cfg.rebalanceRiderLowCkb && riderLeg.balances.rider >= 2) to = "seller";
     if (!to) return;
     this.rebalancing = true;
     try {
       const r = await rebalance(this.node, { to, share: 0.5, currency: this.cfg.currency });
-      this.lastRebalance = { at: nowIso(), ...r };
-      if (r.status === "Success") this.log.info("rebalanced", { from: r.from, to: r.to, ckb: r.ckb });
-      else { this.rebalanceBackoffUntil = Date.now() + 5 * 60_000; this.log.warn("rebalance did not move CKB; retry in 5 min", { from: r.from, to: r.to, status: r.status, error: r.error }); }
+      if (r.status === "Success") {
+        this.lastRebalance = { at: nowIso(), ...r };
+        this.log.info("rebalanced", { from: r.from, to: r.to, ckb: r.ckb });
+      } else {
+        this.rebalanceBackoffUntil = Date.now() + 5 * 60_000;
+        if (r.status !== "skipped") this.lastRebalance = { at: nowIso(), ...r };
+        this.log.warn("rebalance did not move CKB; retry in 5 min", { from: r.from, to: r.to, status: r.status, error: r.error });
+      }
     } catch (e) {
       this.rebalanceBackoffUntil = Date.now() + 5 * 60_000;
       this.lastRebalance = { at: nowIso(), to, status: "error", error: e.message };
