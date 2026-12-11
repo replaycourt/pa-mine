@@ -93,6 +93,13 @@ export async function startHub(overrides = {}, { log = createLogger(overrides.lo
       sendJson(res, h.ok ? 200 : 503, h, cors);
       return;
     }
+    if (req.method === "GET" && url.pathname === "/api/events/poll") {
+      // The same events as the stream, for pages behind a tunnel that does not pass SSE: ?since=<seq> returns what came after.
+      if (limited(guard.pollCall(ip))) return;
+      const since = Number(url.searchParams.get("since"));
+      sendJson(res, 200, { seq: bus.seq, events: Number.isFinite(since) && url.searchParams.has("since") ? bus.since(since).map(({ seq, ev }) => ({ seq, ev })) : [] }, cors);
+      return;
+    }
     if (req.method === "GET" && url.pathname === "/api/events") {
       const s = guard.stream(ip);
       if (s.denied) { limited(s.denied); return; }

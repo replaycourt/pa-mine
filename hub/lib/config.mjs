@@ -59,6 +59,7 @@ export function loadConfig(overrides = {}) {
     rateApiPerMin: num(e.RATE_API_PER_MIN, pub ? 30 : 0), // per IP, every /api call except health and events; 0 = off
     rateOrdersPer10Min: num(e.RATE_ORDERS_PER_10MIN, pub ? 6 : 0), // per IP, POST /api/orders; 0 = off
     rateStreamsPerMin: num(e.RATE_STREAMS_PER_MIN, pub ? 20 : 0), // per IP, new /api/events connections; 0 = off
+    ratePollPerMin: num(e.RATE_POLL_PER_MIN, pub ? 180 : 0), // per IP, GET /api/events/poll (a client polls every 2 s); 0 = off
     maxStreamsPerIp: num(e.MAX_STREAMS_PER_IP, pub ? 4 : 0), // per IP, open /api/events connections; 0 = off
     oneOrderPerItem: str(e.ONE_ORDER_PER_ITEM, pub ? "1" : "0") === "1", // 409 for an item that is claimed or sold
     catalogReset: str(e.CATALOG_RESET, pub ? "1" : "0") === "1", // archive the orders once every item is sold

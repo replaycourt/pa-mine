@@ -224,7 +224,7 @@ export class Engine {
       orders: this.store.orders,
       nodes: Object.fromEntries(ROLES.map((r) => [r, { ...this.balances[r], status: this.health[r] }])),
       channels: this.channels,
-      hub: { ready: this.ready, startedAt: this.startedAt },
+      hub: { ready: this.ready, startedAt: this.startedAt, eventSeq: this.bus.seq },
     };
   }
 

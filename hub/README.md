@@ -88,6 +88,7 @@ All responses are JSON, and CORS is open (in [public mode](#public-demo-mode) on
 | `GET /api/health` | | `{ok, ready, nodes, channels, channelCkb, activeOrders, orders, startedAt, uptimeSec, lastRebalance, lastCatalogReset}`. 200 when `ok` (hub ready, three nodes answer, both channels ready), else 503 with the same body: for a watchdog |
 | `GET /api/catalog` | | `[{id, title, pricePhp, image, seller}]` |
 | `GET /api/state` | | `{network, rate, riderFeePhp, riderFeeCkb, riderFeeMode, orders, nodes, channels, hub}` |
+| `GET /api/events/poll` | | `{seq, events: [{seq, ev}]}`: the same events without a held connection, for pages behind a tunnel that does not pass SSE (Cloudflare quick tunnels). `?since=<seq>` returns what came after; `/api/state` reports the current number as `hub.eventSeq`. Without `since` it only returns `seq`. The web app polls every 2 s on `*.trycloudflare.com` (`?poll=1` forces it, `?poll=0` forbids it) |
 | `GET /api/events` | | SSE. Each frame is `id: <seq>` plus `data: {type, at, orderId?, data}`. `Last-Event-ID` or `?since=<seq>` replays missed events |
 | `GET /api/orders`, `GET /api/orders/:id` | | orders |
 | `POST /api/orders` | `{itemId, buyer, paymentHash}` | 201 `Order` in state `claimed` with `invoice` |
@@ -117,6 +118,7 @@ All responses are JSON, and CORS is open (in [public mode](#public-demo-mode) on
 | `RATE_API_PER_MIN` | `30` | per IP, every `/api` call except health and events (health has its own 120/min); `0` = off |
 | `RATE_ORDERS_PER_10MIN` | `6` | per IP, `POST /api/orders` (also counts against the API limit) |
 | `RATE_STREAMS_PER_MIN`, `MAX_STREAMS_PER_IP` | `20`, `4` | new and open `/api/events` connections per IP |
+| `RATE_POLL_PER_MIN` | `180` | per IP, `GET /api/events/poll` |
 | `ONE_ORDER_PER_ITEM` | `1` | an item whose latest order is claimed, locked, shipped or delivered answers 409 (as the web app shows it) |
 | `CATALOG_RESET` | `1` | when the latest order of every item is delivered, nothing is open and `CATALOG_RESET_DELAY_SEC` (30) have passed, the orders move to `data/archive/orders-<time>.json` and the stall starts over. Also when there are more than `MAX_STORED_ORDERS` (150) and nothing is open. SSE event `catalog.reset`; the web app reloads its state on it |
 | `REBALANCE`, `REBALANCE_MS` | `1`, `60000` | every minute: if the buyer's channel balance is below `REBALANCE_BUYER_LOW_CKB` (1000), the seller pays half of its balance back to the demo wallet; if the seller's balance on the rider channel is below `REBALANCE_RIDER_LOW_CKB` (300), the rider pays half back. Same logic as `rebalance.mjs`. After a failure it waits 5 minutes |

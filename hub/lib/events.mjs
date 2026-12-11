@@ -23,6 +23,11 @@ export class EventBus {
     return ev;
   }
 
+  /** Events after `last` as [{seq, ev}], for clients that cannot hold a stream open (quick tunnels do not pass SSE). */
+  since(last) {
+    return this.ring.filter(({ seq }) => seq > last);
+  }
+
   onEvent(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
 
   /** Attach an HTTP response as an SSE client. */

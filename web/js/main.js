@@ -395,7 +395,7 @@ let ticker;
 async function boot() {
   let adapter;
   if (settings.mode === 'live') {
-    adapter = new LiveAdapter({ hub: settings.hub, buyer: BUYER.handle, rider: RIDER.handle });
+    adapter = new LiveAdapter({ hub: settings.hub, buyer: BUYER.handle, rider: RIDER.handle, poll: params.get('poll') === '1' ? true : params.get('poll') === '0' ? false : undefined });
   } else {
     const file = await loadRuns();
     settings.run = file;

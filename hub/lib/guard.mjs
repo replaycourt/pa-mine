@@ -102,9 +102,10 @@ export class Guard {
     this.api = new RateLimiter({ max: cfg.rateApiPerMin, windowMs: 60_000 });
     this.orders = new RateLimiter({ max: cfg.rateOrdersPer10Min, windowMs: 600_000 });
     this.streams = new RateLimiter({ max: cfg.rateStreamsPerMin, windowMs: 60_000 });
+    this.poll = new RateLimiter({ max: cfg.ratePollPerMin, windowMs: 60_000 });
     this.health = new RateLimiter({ max: cfg.rateApiPerMin > 0 ? 120 : 0, windowMs: 60_000 });
     this.open = new Map(); // ip -> open event streams
-    this.sweeper = setInterval(() => { for (const l of [this.api, this.orders, this.streams, this.health]) l.prune(); }, 60_000);
+    this.sweeper = setInterval(() => { for (const l of [this.api, this.orders, this.streams, this.poll, this.health]) l.prune(); }, 60_000);
     this.sweeper.unref?.();
   }
 
@@ -121,6 +122,11 @@ export class Guard {
     if (wait) return this.deny(ip, "api", wait);
     if (newOrder && (wait = this.orders.hit(ip))) return this.deny(ip, "new orders", wait);
     return null;
+  }
+
+  pollCall(ip) {
+    const wait = this.poll.hit(ip);
+    return wait ? this.deny(ip, "event polling", wait) : null;
   }
 
   healthCall(ip) {

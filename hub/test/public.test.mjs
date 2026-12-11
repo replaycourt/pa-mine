@@ -13,6 +13,7 @@ import { JsonStore } from "../lib/store.mjs";
 import { CATALOG } from "../lib/catalog.mjs";
 import { OriginPolicy, RateLimiter } from "../lib/guard.mjs";
 import { loadConfig } from "../lib/config.mjs";
+import { LiveAdapter } from "../../web/js/adapters/live.js";
 import { createLogger } from "../lib/log.mjs";
 
 const quiet = createLogger("error");
@@ -247,4 +248,43 @@ test("rebalance: nothing to move (seller has no balance) does nothing", async ()
     await engine.autoRebalance();
     assert.equal(calls.length, 0);
   } finally { done(); }
+});
+
+test("event polling: the same events as the stream, from the number that /api/state reports; rate limited", async () => {
+  const hub = await ready(await start({ ratePollPerMin: 4 }));
+  try {
+    const state = await (await get(hub, "/api/state")).json();
+    assert.equal(typeof state.hub.eventSeq, "number");
+    const idle = await (await get(hub, `/api/events/poll?since=${state.hub.eventSeq}`)).json();
+    assert.deepEqual(idle.events, []);
+    hub.engine.bus.publish("order.locked", "PM-9", { id: "PM-9" });
+    hub.engine.bus.publish("order.shipped", "PM-9", { id: "PM-9" });
+    const r = await (await get(hub, `/api/events/poll?since=${idle.seq}`)).json();
+    assert.deepEqual(r.events.map((e) => e.ev.type), ["order.locked", "order.shipped"]);
+    assert.equal(r.seq, idle.seq + 2);
+    const first = await (await get(hub, "/api/events/poll")).json();
+    assert.deepEqual(first.events, [], "without since a client only learns the current number");
+    assert.equal((await get(hub, "/api/events/poll")).status, 200, "fourth call");
+    assert.equal((await get(hub, "/api/events/poll")).status, 429, "fifth call within a minute");
+  } finally { await hub.close(); }
+});
+
+test("LiveAdapter in polling mode gets events and restarts on catalog.reset", async () => {
+  const hub = await ready(await start());
+  const adapter = new LiveAdapter({ hub: hub.url, poll: true });
+  const seen = [];
+  adapter.on("event", (ev) => seen.push(ev.type));
+  let resets = 0;
+  adapter.on("reset", () => { resets++; });
+  try {
+    await adapter.start();
+    assert.equal(resets, 1);
+    hub.engine.bus.publish("order.locked", "PM-9", { id: "PM-9", state: "locked" });
+    for (let i = 0; i < 40 && !seen.includes("order.locked"); i++) await new Promise((res) => setTimeout(res, 100));
+    assert.deepEqual(seen, ["order.locked"]);
+    hub.engine.bus.publish("catalog.reset", null, { archived: 1 });
+    for (let i = 0; i < 50 && resets < 2; i++) await new Promise((res) => setTimeout(res, 100));
+    assert.equal(resets, 2, "the adapter loaded the state again");
+    assert.deepEqual(seen, ["order.locked"], "catalog.reset is not passed on as an order event");
+  } finally { adapter.stop(); await hub.close(); }
 });
