@@ -234,7 +234,22 @@ function renderHint() {
   if (!c) { controls.hint(''); return; }
   const where = { claim: 'on the live stream', ship: 'on the seller phone', deliver: 'on the rider phone', refuse: 'on the rider phone' }[c.action];
   const what = { claim: 'tap <b>Mine</b>', ship: 'tap <b>Book rider</b>', deliver: '<b>scan</b> the buyer’s code', refuse: 'the buyer <b>refuses</b> the parcel' }[c.action];
-  controls.hint(`<span class="hand">${icon('hand')}</span><span>Your turn: ${what} ${single ? '' : where}${autopilot ? ' <em>· autopilot on</em>' : ''}</span>`);
+  const role = ROLE_OF[c.action];
+  const go = single && !shown(role) ? `<button type="button" class="hint-go" data-go="${role}">${icon(TAB_ICON[role])}${CAPTIONS[role][0]}</button>` : '';
+  controls.hint(`<span class="hand">${icon('hand')}</span><span>Your turn: ${what}${single ? '' : ` <span class="hint-where">${where}</span>`}${autopilot ? ' <em>· autopilot on</em>' : ''}</span>${go}`);
+}
+
+// "Let me tap" on a phone: when the next step belongs to another phone, go there (once per step),
+// so the person reaches the seller's booking and the rider's door check.
+const GO_TEXT = {
+  claim: 'Your turn on the live stream: tap Mine',
+  ship: 'Now on Ate Joy’s phone: book a rider',
+  deliver: 'Now at the door: Kuya Ben’s phone',
+  refuse: 'Now at the door: Kuya Ben’s phone',
+};
+function goToTurn(role, c) {
+  showRole(role);
+  toast(GO_TEXT[c.action] || 'Your turn');
 }
 
 function clearCueUI() {
@@ -252,6 +267,7 @@ function setCue(c) {
   }
   cue.c = c;
   cue.steps = 0;
+  cue.switched = false;
   // Point the buyer phone at the order this step is about (e.g. Mika's QR when the rider is at her door).
   if (c && c.orderId && store.state.orders.has(c.orderId) && store.state.focusId !== c.orderId) {
     store.state.focusId = c.orderId;
@@ -307,7 +323,14 @@ function cueLoop() {
     }
   } else {
     if (cue.bubble) cue.bubble.hidden = true;
-    if (!visible && running) {
+    if (!visible && running && single && !autopilot) {
+      // "Let me tap" on a phone: switch to the phone whose turn it is, once per step. If the person
+      // goes elsewhere afterwards, the hint's button brings them back.
+      if (!cue.switched) {
+        if (!cue.directAt) cue.directAt = now + 900 / speed;
+        if (now >= cue.directAt) { cue.switched = true; cue.directAt = 0; goToTurn(role, c); }
+      }
+    } else if (!visible && running) {
       // The phone for this action is not on screen: the other person acts by themselves.
       if (!cue.directAt) cue.directAt = now + 1600 / speed;
       if (now >= cue.directAt) {
@@ -360,7 +383,7 @@ function finale(show) {
     if (a === 'close') finale(false);
     if (a === 'again') { app.setAutopilot(true); app.adapter.restart(); }
     if (a === 'tap') { app.setAutopilot(false); app.adapter.restart(); }
-    if (a === 'log') { finale(false); $('.tk-log')?.click(); }
+    if (a === 'log') { finale(false); ticker.open(); }
   });
   setTimeout(() => finaleEl && $('[data-fin="again"]', finaleEl)?.focus(), 50);
 }
@@ -388,6 +411,11 @@ async function boot() {
     app.views[r] = mount($(`.ph[data-role="${r}"] .mount`, stage), app);
   }
   ticker = mountTicker($('#ticker'), app);
+  $$('[data-log]').forEach((b) => b.addEventListener('click', () => ticker.toggle()));
+  $('#topbar').addEventListener('click', (e) => {
+    const g = e.target.closest('[data-go]');
+    if (g) showRole(g.dataset.go);
+  });
   if (single) showRole(activeRole);
   fit();
   requestAnimationFrame(fit);

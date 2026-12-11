@@ -75,7 +75,10 @@ body.layout-studio { display: grid; grid-template-rows: 63px minmax(0, 1fr) 66px
 }
 .cue-hint.on { display: flex; animation: fadeIn .25s ease-out; }
 .topbar.hinting .tagline { display: none; }
-.cue-hint > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.cue-hint > span:not(.hand) { overflow: hidden; text-overflow: ellipsis; }
+.hint-go { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; border: 0; border-radius: 7px; background: #fff; color: var(--teal-d); font-size: 12.5px; font-weight: 600; cursor: pointer; flex: none; white-space: nowrap; }
+.hint-go .ic { width: 15px; height: 15px; }
+.layout-studio .ib.log { display: none; }
 .cue-hint b { font-weight: 700; }
 .cue-hint em { color: var(--on-teal); font-style: normal; }
 .cue-hint .hand { width: 24px; height: 24px; border-radius: 6px; background: var(--focus); color: var(--teal-d); display: grid; place-items: center; flex: none; }
@@ -663,11 +666,14 @@ body.layout-single { display: grid; grid-template-rows: auto minmax(0, 1fr) auto
   .mp-badge { height: 24px; font-size: 12px; }
   .transport { order: 3; gap: 5px; }
   .auto { order: 4; }
-  .ib.help { order: 5; margin-left: auto; }
-  .ib { width: 30px; height: 30px; }
+  .ib.log { order: 5; margin-left: auto; }
+  .ib.help { order: 5; }
+  .ib { width: 38px; height: 38px; }
+  .auto { min-height: 38px; padding: 0 4px; }
   .speed button[aria-checked="false"] { display: none; }
-  .speed button { width: 32px; height: 24px; }
-  .cue-hint { order: 6; flex-basis: 100%; height: auto; min-height: 32px; padding: 4px 10px 4px 4px; white-space: normal; font-size: 12.5px; line-height: 1.3; }
+  .speed button { width: 38px; height: 32px; }
+  .cue-hint { order: 6; flex-basis: 100%; height: auto; min-height: 32px; padding: 4px 4px 4px 4px; white-space: normal; font-size: 12.5px; line-height: 1.3; }
+  .hint-go { height: 34px; }
   .stage { padding: 0; align-items: stretch; }
   .layout-single .stage { padding: 0; }
   .layout-single .phones { width: 100%; height: 100%; transform: none !important; }

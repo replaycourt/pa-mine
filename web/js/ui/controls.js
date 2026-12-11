@@ -24,6 +24,7 @@ export function mountControls(root, app) {
       </div>
       <label class="auto" title="Autopilot taps the highlighted button for you"><input type="checkbox" ${app.autopilot ? 'checked' : ''}><span class="sw"></span><span class="auto-txt">Autopilot</span></label>` : ''}
       <span class="rate" title="CKB stands in for a peso stablecoin on testnet. This is a demo rate, not the CKB market price.">1 CKB = ₱${esc(perCkb(app.store.state.rate))} · demo rate</span>
+      <button type="button" class="ib log" data-log aria-expanded="false" aria-label="Fiber event log" title="Fiber event log">${icon('list')}</button>
       <button type="button" class="ib help" aria-label="How it works" title="How it works">${icon('help')}</button>
     </div>
     ${isReplay ? '<div class="progress" aria-hidden="true"><i class="bar"></i><div class="marks"></div></div>' : ''}`;
