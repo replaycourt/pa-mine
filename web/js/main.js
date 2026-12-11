@@ -30,8 +30,8 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem('pamine.settings') || '{}'); } catch { saved = {}; }
 const settings = {
   mode: params.get('mode') || saved.mode || 'replay',
-  // The hub serves web/ itself on port 8790; then the page's own origin is the hub.
-  hub: params.get('hub') || saved.hub || (location.port === '8790' ? location.origin : 'http://127.0.0.1:8790'),
+  // The hub serves web/ itself on port 8790 or behind a quick tunnel (*.trycloudflare.com); then the page's own origin is the hub.
+  hub: params.get('hub') || saved.hub || (location.port === '8790' || location.hostname.endsWith('.trycloudflare.com') ? location.origin : 'http://127.0.0.1:8790'),
   run: params.get('run') || null,
 };
 const ROLE = ROLES.includes(params.get('role')) ? params.get('role') : null;
