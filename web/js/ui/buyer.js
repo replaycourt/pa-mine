@@ -71,9 +71,7 @@ export function mountBuyer(root, app) {
     const chan = b && b.channelCkb != null ? +b.channelCkb : null;
     // A delivery settles a moment before the node reports its new balance: until then, count the
     // settled price as spent, so the balance does not jump up and back down.
-    const since = b && b.at ? Date.parse(b.at) : Infinity;
-    const settling = app.store.list().filter((o) => o.state === 'delivered' && Date.parse(o.updatedAt) > since).reduce((n, o) => n + (+o.pricePhp || 0), 0);
-    tweenMoney($('.w-bal', scr), chan != null ? Math.max(0, chan / s.rate - app.store.lockedPhp() - settling) : null, { animate, hold: 1600 / app.speed() });
+    tweenMoney($('.w-bal', scr), chan != null ? Math.max(0, chan / s.rate - app.store.lockedPhp() - app.store.settlingPhp()) : null, { animate, hold: 1600 / app.speed() });
     $('.w-ckb', scr).innerHTML = `Shared by ${esc(listNames(DEMO_BUYER_NAMES))}${chan != null ? ` · ${esc(ckb(chan, 2))}` : ''}<span class="rate-m"> · 1 CKB = ₱${esc(+(1 / s.rate).toFixed(2))} (demo rate)</span>`;
     $('.w-ckb', scr).title = chan != null ? `${ckb(chan, 2)} in the demo wallet's Fiber channels (node1), including money locked in open orders` : '';
   }

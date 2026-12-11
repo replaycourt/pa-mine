@@ -46,6 +46,8 @@ export function createStore() {
     seen: new Set(),
     lastOrderId: null,
     focusId: null,
+    // Settlements the buyer's channel balance has not shown yet (see settlingPhp).
+    settle: { lastCkb: null, dropsCkb: 0, baseCkb: 0 },
   };
 
   function reset() {
@@ -56,6 +58,7 @@ export function createStore() {
     state.balances = { buyer: null, seller: null, rider: null };
     state.lastOrderId = null;
     state.focusId = null;
+    state.settle = { lastCkb: null, dropsCkb: 0, baseCkb: 0 };
   }
 
   function setMeta(meta = {}) {
@@ -73,9 +76,10 @@ export function createStore() {
       if (!o || !o.id) continue;
       state.orders.set(o.id, { timeline: [], fiber: {}, ...o });
     }
+    for (const r of ROLES) if (snap.nodes && snap.nodes[r]) state.balances[r] = { ...state.balances[r], ...snap.nodes[r] };
+    // The snapshot's balance already includes every order delivered so far.
+    state.settle = { lastCkb: state.balances.buyer ? state.balances.buyer.channelCkb ?? null : null, dropsCkb: 0, baseCkb: deliveredCkb() };
     const latest = list().sort((a, b) => String(a.updatedAt).localeCompare(String(b.updatedAt))).pop();
-    // `at`: the balances already include every order settled up to the snapshot.
-    for (const r of ROLES) if (snap.nodes && snap.nodes[r]) state.balances[r] = { ...state.balances[r], ...snap.nodes[r], at: latest ? latest.updatedAt : undefined };
     state.lastOrderId = latest ? latest.id : null;
   }
 
@@ -144,11 +148,16 @@ export function createStore() {
     }
 
     if (ev.type === 'node.balance') {
-      // `at` tells the views which settled orders the new numbers already include.
       if (data.role && ROLES.includes(data.role)) {
-        state.balances[data.role] = { ...state.balances[data.role], ...data, at: ev.at };
+        state.balances[data.role] = { ...state.balances[data.role], ...data };
       } else {
-        for (const r of ROLES) if (data[r]) state.balances[r] = { ...state.balances[r], ...data[r], at: ev.at };
+        for (const r of ROLES) if (data[r]) state.balances[r] = { ...state.balances[r], ...data[r] };
+      }
+      // Holds stay inside the buyer's channel balance, so it only drops when a payment settles.
+      const now = state.balances.buyer ? state.balances.buyer.channelCkb : null;
+      if (now != null) {
+        if (state.settle.lastCkb != null && +now < state.settle.lastCkb) state.settle.dropsCkb += state.settle.lastCkb - +now;
+        state.settle.lastCkb = +now;
       }
       return out;
     }
@@ -162,8 +171,13 @@ export function createStore() {
   const paidPhp = () => list().filter((o) => o.state === 'delivered').reduce((s, o) => s + (+o.pricePhp || 0), 0);
   const refundedPhp = () => list().filter((o) => o.state === 'refused' || o.state === 'expired').reduce((s, o) => s + (+o.pricePhp || 0), 0);
   const riderFeesPhp = () => list().filter((o) => o.state === 'delivered').length * state.riderFeePhp;
+  const deliveredCkb = () => list().filter((o) => o.state === 'delivered').reduce((s, o) => s + (o.amountCkb != null ? +o.amountCkb : (+o.pricePhp || 0) * state.rate), 0);
+  // Delivered, but not yet visible as a drop of the buyer's channel balance: the node reports its
+  // new balance a moment after the settle (or, if its report comes first, the drop is already
+  // counted). The buyer phone subtracts this, so its balance does not jump up and back down.
+  const settlingPhp = () => Math.max(0, deliveredCkb() - state.settle.baseCkb - state.settle.dropsCkb) / state.rate;
   // The buyer phone follows the action: a cue's order first, else the order that changed last.
   const focus = () => state.orders.get(state.focusId) || state.orders.get(state.lastOrderId) || null;
 
-  return { state, reset, setMeta, loadSnapshot, apply, list, lockedPhp, paidPhp, refundedPhp, riderFeesPhp, focus, hexOf };
+  return { state, reset, setMeta, loadSnapshot, apply, list, lockedPhp, paidPhp, refundedPhp, riderFeesPhp, settlingPhp, focus, hexOf };
 }
